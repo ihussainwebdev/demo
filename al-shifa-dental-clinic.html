@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Shifa Dental Clinic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FFFFFF;
+        }
+        .header {
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .hero {
+            background-color: #F8FAFC;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 50px;
+        }
+        .dark-section {
+            background-color: #0F172A;
+            color: white;
+            padding: 50px 20px;
+        }
+        .footer {
+            background-color: #0F172A;
+            color: white;
+            padding: 30px;
+        }
+        .service-card:hover {
+            transform: scale(1.05);
+            transition: 0.3s;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-[#0F172A] text-white p-3 text-center">
+        Live Concept Preview prepared for al-shifa-dental-v2 — Built by Hussain | Launch on your domain
+    </div>
+
+    <header class="header bg-white shadow-md">
+        <div class="container mx-auto flex justify-between items-center p-5">
+            <div class="flex items-center space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-[#0D9488]">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2" />
+                </svg>
+                <span class="text-xl font-semibold text-[#0D9488]">al-shifa-dental-v2</span>
+            </div>
+            <nav class="flex space-x-5">
+                <a href="#about" class="text-gray-800 hover:text-[#0D9488]">About</a>
+                <a href="#services" class="text-gray-800 hover:text-[#0D9488]">Services</a>
+                <a href="#packages" class="text-gray-800 hover:text-[#0D9488]">Packages</a>
+                <a href="#reviews" class="text-gray-800 hover:text-[#0D9488]">Reviews</a>
+                <a href="#faq" class="text-gray-800 hover:text-[#0D9488]">FAQ</a>
+                <a href="#contact" class="text-gray-800 hover:text-[#0D9488]">Contact</a>
+            </nav>
+            <div class="flex items-center space-x-3">
+                <a href="tel:+923001234567" class="text-[#0D9488] font-semibold">+92-300-1234567</a>
+                <a href="#book-appointment" class="bg-[#0D9488] text-white py-2 px-4 rounded">Book Appointment</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="w-1/2 p-10">
+            <h1 class="text-3xl font-bold text-gray-800">Your Trusted Dental Partner in Karachi</h1>
+            <p class="mt-4 text-gray-600">At Al Shifa Dental, we provide top-quality dental care with advanced technology and a commitment to hygiene and comfort.</p>
+            <div class="mt-5">
+                <a href="#services" class="inline-block bg-[#0D9488] text-white py-2 px-4 rounded">Explore Services</a>
+                <a href="#packages" class="inline-block border border-[#0D9488] text-[#0D9488] py-2 px-4 rounded ml-4">View Packages</a>
+            </div>
+            <div class="mt-6">
+                <p class="font-semibold">Trusted by:</p>
+                <div class="flex space-x-2">
+                    <span class="text-sm">10+ Years Experience</span>
+                    <span class="text-sm">Modern Certified Facility</span>
+                    <span class="text-sm">Same-Day Service</span>
+                </div>
+            </div>
+        </div>
+        <div class="w-1/2">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="Dental Clinic Interior" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100%\' height=\'100%\' fill=\'#0F172A\'/%3E%3C/svg%3E'">
+            <div class="absolute top-4 right-4 bg-white rounded-lg p-3 shadow-lg">
+                <p class="text-lg font-semibold">4.9 / 5</p>
+                <p class="text-sm text-gray-600">Verified Local Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="flex flex-wrap bg-white py-20">
+        <div class="w-1/2">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80" alt="Dental Equipment" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100%\' height=\'100%\' fill=\'#0F172A\'/%3E%3C/svg%3E'">
+        </div>
+        <div class="w-1/2 p-10">
+            <h2 class="text-2xl font-bold text-gray-800">About Our Clinic</h2>
+            <p class="mt-4 text-gray-600">At Al Shifa Dental Clinic, we emphasize quality standards and strict adherence to hygiene and safety protocols.</p>
+            <ul class="mt-6 list-disc list-inside text-gray-600">
+                <li>Modern Equipment</li>
+                <li>Professional Team</li>
+                <li>Prevention & Maintenance Care</li>
+                <li>Dedicated Customer Service</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="services" class="py-20">
+        <h2 class="text-center text-3xl font-bold text-gray-800">Our Services</h2>
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-8">
+            <div class="service-card border rounded-lg p-5 transition duration-300">
+                <div class="flex items-center">
+                    <svg data-lucide="tooth" class="w-8 h-8 text-[#0D9488]" />
+                    <div class="ml-3">
+                        <h3 class="text-xl font-semibold">General Dentistry</h3>
+                        <p class="text-gray-600">Comprehensive care including fillings, cleanings, and routine check-ups.</p>
+                    </div>
+                </div>
+                <span class="block mt-3 text-sm text-gray-500">Starting from $50 (30 mins)</span>
+                <a href="#book-appointment" class="mt-4 block bg-[#0D9488] text-white text-center py-2 rounded">Select Service</a>
+            </div>
+            <div class="service-card border rounded-lg p-5 transition duration-300">
+                <div class="flex items-center">
+                    <svg data-lucide="x-ray" class="w-8 h-8 text-[#0D9488]" />
+                    <div class="ml-3">
+                        <h3 class="text-xl font-semibold">Dental X-Rays</h3>
+                        <p class="text-gray-600">Accurate imaging for precise diagnosis and treatment planning.</p>
+                    </div>
+                </div>
+                <span class="block mt-3 text-sm text-gray-500">Starting from $30 (15 mins)</span>
+                <a href="#book-appointment" class="mt-4 block bg-[#0D9488] text-white text-center py-2 rounded">Select Service</a>
+            </div>
+            <div class="service-card border rounded-lg p-5 transition duration-300">
+                <div class="flex items-center">
+                    <svg data-lucide="tooth" class="w-8 h-8 text-[#0D9488]" />
+                    <div class="ml-3">
+                        <h3 class="text-xl font-semibold">Cosmetic Dentistry</h3>
+                        <p class="text-gray-600">Teeth whitening, veneers, and smile makeovers at your service.</p>
+                    </div>
+                </div>
+                <span class="block mt-3 text-sm text-gray-500">Starting from $100 (1 hour)</span>
+                <a href="#book-appointment" class="mt-4 block bg-[#0D9488] text-white text-center py-2 rounded">Select Service</a>
+            </div>
+            <div class="service-card border rounded-lg p-5 transition duration-300">
+                <div class="flex items-center">
+                    <svg data-lucide="syringe" class="w-8 h-8 text-[#0D9488]" />
+                    <div class="ml-3">
+                        <h3 class="text-xl font-semibold">Orthodontics</h3>
+                        <p class="text-gray-600">Braces and aligners for correcting dental alignment issues.</p>
+                    </div>
+                </div>
+                <span class="block mt-3 text-sm text-gray-500">Starting from $200 (multiple visits)</span>
+                <a href="#book-appointment" class="mt-4 block bg-[#0D9488] text-white text-center py-2 rounded">Select Service</a>
+            </div>
+            <div class="service-card border rounded-lg p-5 transition duration-300">
+                <div class="flex items-center">
+                    <svg data-lucide="shield" class="w-8 h-8 text-[#0D9488]" />
+                    <div class="ml-3">
+                        <h3 class="text-xl font-semibold">Periodontal Care</h3>
+                        <p class="text-gray-600">Comprehensive gum health assessments and treatments.</p>
+                    </div>
+                </div>
+                <span class="block mt-3 text-sm text-gray-500">Starting from $70 (30 mins)</span>
+                <a href="#book-appointment" class="mt-4 block bg-[#0D9488] text-white text-center py-2 rounded">Select Service</a>
+            </div>
+            <div class="service-card border rounded-lg p-5 transition duration-300">
+                <div class="flex items-center">
+                    <svg data-lucide="heart" class="w-8 h-8 text-[#0D9488]" />
+                    <div class="ml-3">
+                        <h3 class="text-xl font-semibold">Pediatric Dentistry</h3>
+                        <p class="text-gray-600">Specialized care for children's dental needs.</p>
+                    </div>
+                </div>
+                <span class="block mt-3 text-sm text-gray-500">Starting from $40 (30 mins)</span>
+                <a href="#book-appointment" class="mt-4 block bg-[#0D9488] text-white text-center py-2 rounded">Select Service</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="dark-section">
+        <h2 class="text-center text-3xl font-bold">Modern Equipment & Professional Standards</h2>
+        <div class="flex justify-around mt-10">
+            <div class="border border-white rounded-lg p-5 text-center">
+                <h3 class="text-xl font-semibold">Advanced Technology</h3>
+                <p>We employ the latest technologies to ensure optimal care.</p>
+            </div>
+            <div class="border border-white rounded-lg p-5 text-center">
+                <h3 class="text-xl font-semibold">Safety First</h3>
+                <p>Stricter sterilization and hygiene protocols in our facility.</p>
+            </div>
+            <div class="border border-white rounded-lg p-5 text-center">
+                <h3 class="text-xl font-semibold">Expert Team</h3>
+                <p>Skilled professionals dedicated to providing exceptional dental care.</p>
+            </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80" alt="Dental Architecture" class="w-full h-[300px] object-cover mt-10" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100%\' height=\'100%\' fill=\'#0F172A\'/%3E%3C/svg%3E'">
+    </section>
+
+    <section id="packages" class="py-20">
+        <h2 class="text-center text-3xl font-bold text-gray-800">Our Packages</h2>
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-8">
+            <div class="border rounded-lg p-5 bg-white text-center">
+                <h3 class="text-xl font-semibold">Basic Consultation</h3>
+                <p class="text-gray-600">Includes basic check-up and treatment plan.</p>
+                <div class="mt-4">
+                    <ul class="list-disc list-inside text-gray-600">
+                        <li>Comprehensive Exam</li>
+                        <li>Consultation</li>
+                    </ul>
+                </div>
+                <span class="block mt-3 text-lg font-bold">Price: $50</span>
+            </div>
+            <div class="border rounded-lg p-5 bg-[#0D9488] text-white text-center">
+                <h3 class="text-xl font-semibold">Complete Care</h3>
+                <p class="text-gray-200">Full spectrum care for all dental needs.</p>
+                <div class="mt-4">
+                    <ul class="list-disc list-inside text-gray-200">
+                        <li>Comprehensive Exam</li>
+                        <li>Consultation</li>
+                        <li>Cleaning</li>
+                        <li>Two X-rays</li>
+                    </ul>
+                </div>
+                <span class="block mt-3 text-lg font-bold">Price: $150</span>
+            </div>
+            <div class="border rounded-lg p-5 bg-white text-center">
+                <h3 class="text-xl font-semibold">Family / Annual Plan</h3>
+                <p class="text-gray-600">Great for families, covering multiple services.</p>
+                <div class="mt-4">
+                    <ul class="list-disc list-inside text-gray-600">
+                        <li>Check-ups for each member</li>
+                        <li>Discounted treatments</li>
+                    </ul>
+                </div>
+                <span class="block mt-3 text-lg font-bold">Price: $500/year</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-20">
+        <h2 class="text-center text-3xl font-bold text-gray-800">Client Reviews</h2>
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-8">
+            <div class="border rounded-lg p-5">
+                <p class="text-gray-600">"Best dental care I've ever received. They are professional and caring!"</p>
+                <p class="font-bold mt-4">A.K.</p>
+            </div>
+            <div class="border rounded-lg p-5">
+                <p class="text-gray-600">"The staff is friendly and the clinic is clean. Highly recommend!"</p>
+                <p class="font-bold mt-4">M.R.</p>
+            </div>
+            <div class="border rounded-lg p-5">
+                <p class="text-gray-600">"Amazing experience, pain-free dental treatment!"</p>
+                <p class="font-bold mt-4">S.H.</p>
+            </div>
+        </div>
+        <h3 class="text-center text-2xl font-bold mt-20">Frequently Asked Questions</h3>
+        <div class="accordion mx-auto mt-8 w-full md:w-1/2">
+            <div>
+                <button class="bg-gray-200 w-full text-left px-6 py-3" onclick="toggleFAQ(0)">What services do you offer?</button>
+                <div class="hidden px-6 py-3">We offer general dentistry, cosmetic procedures, orthodontics, and more.</div>
+            </div>
+            <div>
+                <button class="bg-gray-200 w-full text-left px-6 py-3" onclick="toggleFAQ(1)">Do you accept insurance?</button>
+                <div class="hidden px-6 py-3">Yes, we accept most major insurance plans.</div>
+            </div>
+            <div>
+                <button class="bg-gray-200 w-full text-left px-6 py-3" onclick="toggleFAQ(2)">How can I book an appointment?</button>
+                <div class="hidden px-6 py-3">You can book an appointment online or by calling us directly.</div>
+            </div>
+            <div>
+                <button class="bg-gray-200 w-full text-left px-6 py-3" onclick="toggleFAQ(3)">What are your office hours?</button>
+                <div class="hidden px-6 py-3">We are open Monday to Saturday, 9 AM to 7 PM.</div>
+            </div>
+            <div>
+                <button class="bg-gray-200 w-full text-left px-6 py-3" onclick="toggleFAQ(4)">Do you offer emergency services?</button>
+                <div class="hidden px-6 py-3">Yes, we provide emergency dental services during office hours.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20">
+        <h2 class="text-center text-3xl font-bold text-gray-800">Book Your Appointment</h2>
+        <div class="container mx-auto mt-8">
+            <form id="booking-form" class="bg-gray-100 p-5 rounded-md">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" name="name" placeholder="Your Name" required class="border p-2 rounded">
+                    <input type="email" name="email" placeholder="Your Email" required class="border p-2 rounded">
+                    <input type="tel" name="phone" placeholder="Your Phone" required class="border p-2 rounded">
+                    <input type="date" name="appointment-date" required class="border p-2 rounded">
+                </div>
+                <textarea name="message" rows="4" placeholder="Additional Notes" class="border p-2 rounded mt-4"></textarea>
+                <button type="submit" class="mt-4 bg-[#0D9488] text-white py-2 px-4 rounded">Submit</button>
+            </form>
+            <p id="confirmation-message" class="hidden text-center mt-4 text-green-600">Thank you for your booking!</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div>
+                <h4 class="font-bold">Contact Us</h4>
+                <p>Block 13-D, Gulshan-e-Iqbal, Karachi</p>
+                <p>+92-300-1234567</p>
+                <p>Email: info@alshifadental.com</p>
+            </div>
+            <div>
+                <h4 class="font-bold">Quick Links</h4>
+                <ul class="list-none">
+                    <li><a href="#about" class="text-gray-400">About</a></li>
+                    <li><a href="#services" class="text-gray-400">Services</a></li>
+                    <li><a href="#packages" class="text-gray-400">Packages</a></li>
+                    <li><a href="#reviews" class="text-gray-400">Reviews</a></li>
+                    <li><a href="#faq" class="text-gray-400">FAQ</a></li>
+                    <li><a href="#contact" class="text-gray-400">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold">Working Hours</h4>
+                <table class="table-auto">
+                    <tr>
+                        <td>Mon - Fri:</td>
+                        <td>9 AM - 7 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Saturday:</td>
+                        <td>10 AM - 4 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Sunday:</td>
+                        <td>Closed</td>
+                    </tr>
+                </table>
+            </div>
+            <div>
+                <h4 class="font-bold">Follow Us</h4>
+                <p class="text-gray-400">Social media links coming soon!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFAQ(index) {
+            const answers = document.querySelectorAll('.accordion div div');
+            answers[index].classList.toggle('hidden');
+        }
+
+        document.getElementById('booking-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            document.getElementById('confirmation-message').classList.remove('hidden');
+            this.reset();
+        });
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>
