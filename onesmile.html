@@ -60,11 +60,11 @@
       .container { max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
       @media (min-width: 640px) { .container { padding-inline: 1.5rem; } }
 
-      /* Compositor-only zero-lag scroll reveal */
+      /* Compositor-only zero-lag scroll reveal & 2026 entrance choreography */
       .js-reveal [data-reveal] {
         opacity: 0;
-        transform: translate3d(0, 16px, 0);
-        transition: opacity 0.46s var(--ease-out), transform 0.46s var(--ease-out);
+        transform: translate3d(0, 20px, 0);
+        transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
         will-change: opacity, transform;
       }
       .js-reveal [data-reveal="visible"] {
@@ -72,12 +72,42 @@
         transform: translate3d(0, 0, 0);
         will-change: auto;
       }
-      .js-reveal [data-reveal-delay="1"] { transition-delay: 60ms; }
-      @keyframes spotlightIn {
-        from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      .js-reveal [data-reveal-delay="1"] { transition-delay: 70ms; }
+      .js-reveal [data-reveal-delay="2"] { transition-delay: 140ms; }
+      .js-reveal [data-reveal-delay="3"] { transition-delay: 210ms; }
+      .js-reveal [data-reveal-delay="4"] { transition-delay: 280ms; }
+
+      @keyframes heroImageSettle {
+        from { transform: scale3d(1.045, 1.045, 1); }
+        to { transform: scale3d(1, 1, 1); }
+      }
+      .animate-hero-img { animation: heroImageSettle 1.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+      @keyframes heroRise {
+        from { opacity: 0; transform: translate3d(0, 14px, 0); }
         to { opacity: 1; transform: translate3d(0, 0, 0); }
       }
-      .animate-spotlight { animation: spotlightIn 0.24s var(--ease-out) both; }
+      .animate-hero-rise { animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .hero-delay-1 { animation-delay: 70ms; }
+      .hero-delay-2 { animation-delay: 140ms; }
+      .hero-delay-3 { animation-delay: 210ms; }
+      .hero-delay-4 { animation-delay: 280ms; }
+
+      @keyframes spotlightIn {
+        from { opacity: 0; transform: translate3d(0, 10px, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      .animate-spotlight { animation: spotlightIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+      @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes modalPopIn {
+        from { opacity: 0; transform: translate3d(0, 12px, 0) scale3d(0.975, 0.975, 1); }
+        to { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+      }
+      @keyframes livePing {
+        0% { transform: scale(1); opacity: 0.75; }
+        75%, 100% { transform: scale(2.1); opacity: 0; }
+      }
 
       /* Header */
       .site-header {
@@ -88,27 +118,28 @@
         z-index: 50;
         background: transparent;
         border-bottom: 1px solid transparent;
-        transition: background-color 0.28s var(--ease-out), border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+        transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .site-header.is-scrolled {
         background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
         border-bottom-color: var(--slate-200);
-        box-shadow: 0 4px 20px -8px rgba(15, 23, 42, 0.12);
+        box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.14);
       }
-      .header-inner { height: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+      .header-inner { height: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
       .brand-link {
-        display: flex; align-items: center; gap: 0.5rem;
-        font-family: var(--font-display); font-weight: 700; font-size: 0.875rem;
-        letter-spacing: -0.02em; color: #fff; white-space: nowrap; flex-shrink: 0;
-        transition: color 0.28s var(--ease-out);
+        min-width: 0; display: flex; align-items: center; gap: 0.5rem;
+        font-family: var(--font-display); font-weight: 700; font-size: 0.8125rem;
+        letter-spacing: -0.02em; color: #fff;
+        transition: color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
+      .brand-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .site-header.is-scrolled .brand-link { color: var(--ink); }
       .brand-icon { width: 28px; height: 28px; flex-shrink: 0; }
-      .brand-icon-frame { stroke: rgba(255, 255, 255, 0.25); transition: stroke 0.28s var(--ease-out); }
+      .brand-icon-frame { stroke: rgba(255, 255, 255, 0.25); transition: stroke 0.28s ease; }
       .site-header.is-scrolled .brand-icon-frame { stroke: transparent; }
-      .nav-links { display: none; align-items: center; gap: 1.35rem; font-size: 0.875rem; font-weight: 500; color: rgba(255, 255, 255, 0.9); transition: color 0.28s var(--ease-out); }
+      .nav-links { display: none; align-items: center; gap: 1.35rem; font-size: 0.875rem; font-weight: 500; color: rgba(255, 255, 255, 0.9); transition: color 0.28s ease; }
       .site-header.is-scrolled .nav-links { color: var(--slate-600); }
       .nav-link { padding-block: 0.25rem; white-space: nowrap; flex-shrink: 0; border-bottom: 2px solid transparent; transition: color 0.18s ease, border-color 0.18s ease; }
       .nav-link:hover { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.55); }
@@ -119,32 +150,43 @@
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
         border-radius: 0.5rem; font-weight: 600; cursor: pointer; border: 1px solid transparent;
-        white-space: nowrap; transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+        white-space: nowrap; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
       }
-      .btn:active { transform: scale(0.985); }
+      .btn:active { transform: scale(0.98); }
       .btn-teal { background: var(--teal); color: #fff; }
       .btn-teal:hover { background: var(--teal-dark); }
-      .btn-header { padding: 0.5rem 0.85rem; font-size: 0.75rem; min-height: 40px; }
+      .btn-header { padding: 0.45rem 0.75rem; font-size: 0.75rem; min-height: 38px; }
       .menu-btn {
-        width: 44px; height: 44px; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.3);
-        background: rgba(0, 0, 0, 0.25); backdrop-filter: blur(6px); color: #fff;
+        width: 40px; height: 40px; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(0, 0, 0, 0.25); backdrop-filter: blur(6px); color: #fff; flex-shrink: 0;
         display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
         transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
       }
       .menu-btn:hover { background: rgba(255, 255, 255, 0.15); }
       .site-header.is-scrolled .menu-btn { border-color: var(--slate-200); background: #fff; color: var(--ink); }
       .site-header.is-scrolled .menu-btn:hover { background: var(--bg-soft); }
-      .drawer-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s var(--ease-out); }
+      .scroll-progress {
+        height: 2px; width: 100%; transform-origin: left center; transform: scale3d(0, 1, 1);
+        background: linear-gradient(90deg, var(--teal), #5EEAD4); opacity: 0; transition: opacity 0.25s ease;
+        pointer-events: none;
+      }
+      .site-header.is-scrolled .scroll-progress { opacity: 1; }
+      .drawer-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
       .drawer-panel[data-open="true"] { grid-template-rows: 1fr; }
       .drawer-panel > div { overflow: hidden; }
       .mobile-nav { padding: 0.5rem 1rem 1rem; border-top: 1px solid var(--slate-100); background: #fff; display: flex; flex-direction: column; gap: 0.25rem; }
       .mobile-nav a { padding: 0.75rem; border-radius: 0.5rem; font-size: 0.95rem; font-weight: 500; color: var(--slate-700); }
       .mobile-nav a:hover { background: var(--bg-soft); color: var(--ink); }
       .mobile-nav .mobile-call { margin-top: 0.5rem; border: 1px solid var(--slate-200); text-align: center; font-weight: 600; font-size: 0.875rem; color: var(--ink); }
+      .live-dot-wrap { position: relative; display: inline-flex; width: 10px; height: 10px; flex-shrink: 0; }
+      .live-dot-ping { position: absolute; inset: 0; border-radius: 999px; background: #5EEAD4; animation: livePing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
+      .live-dot-core { position: relative; width: 10px; height: 10px; border-radius: 999px; background: #2DD4BF; }
+      @media (min-width: 400px) { .brand-link { font-size: 0.875rem; } }
       @media (min-width: 640px) {
+        .header-inner { gap: 1rem; }
         .brand-link { gap: 0.625rem; font-size: 1.125rem; }
         .brand-icon { width: 30px; height: 30px; }
-        .btn-header { padding: 0.5rem 1rem; font-size: 0.875rem; }
+        .btn-header { padding: 0.5rem 1rem; font-size: 0.875rem; min-height: 40px; }
       }
       @media (min-width: 768px) {
         .header-inner { gap: 2rem; }
@@ -277,9 +319,15 @@
       @media (min-width: 640px) { .cat-tab { padding: 0.5rem 0.875rem; font-size: 0.825rem; } }
       .cat-tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.7); }
       .cat-tab[aria-selected="true"] { background: var(--ink); color: #fff; }
-      .spotlight-card { margin-top: 2rem; background: #fff; border: 1px solid var(--slate-200); border-radius: 1.25rem; overflow: hidden; display: grid; }
-      .spotlight-media { position: relative; min-height: 220px; background: var(--slate-100); }
-      .spotlight-media img { width: 100%; height: 100%; object-fit: cover; }
+      .spotlight-card { margin-top: 2rem; background: #fff; border: 1px solid var(--slate-200); border-radius: 1.25rem; overflow: hidden; display: grid; box-shadow: 0 18px 48px -22px rgba(15, 23, 42, 0.14); }
+      .spotlight-media { position: relative; min-height: 220px; background: var(--slate-100); overflow: hidden; }
+      .spotlight-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+      .spotlight-card:hover .spotlight-media img { transform: scale(1.03); }
+      .spotlight-badge {
+        position: absolute; bottom: 0.75rem; left: 0.75rem; padding: 0.375rem 0.75rem; border-radius: 0.5rem;
+        background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(10px); color: #fff; font-size: 0.75rem; font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
       .spotlight-body { padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
       .spotlight-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 500; color: var(--slate-500); }
       .spotlight-cat { color: var(--teal-dark); font-weight: 600; }
@@ -298,10 +346,10 @@
       .svc-card-btn {
         text-align: left; border-radius: 1rem; padding: 1rem; border: 1px solid var(--slate-200);
         background: #fff; color: var(--ink); display: flex; align-items: flex-start; gap: 1rem; cursor: pointer;
-        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
       }
-      .svc-card-btn:hover { border-color: var(--teal); }
-      .svc-card-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .svc-card-btn:hover { border-color: var(--teal); transform: translate3d(0, -2px, 0); box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.12); }
+      .svc-card-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.45); }
       .svc-thumb { width: 4.75rem; height: 4.75rem; border-radius: 0.75rem; overflow: hidden; background: var(--slate-100); flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.1); }
       .svc-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s var(--ease-out); }
       .svc-card-btn:hover .svc-thumb img { transform: scale(1.05); }
@@ -342,10 +390,12 @@
       .bento-tile {
         position: relative; border-radius: 1rem; overflow: hidden; background: var(--ink); color: #fff;
         border: 1px solid var(--slate-200); text-align: left; cursor: pointer; min-height: 220px; display: block;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
       }
+      .bento-tile:hover { transform: translate3d(0, -2px, 0); box-shadow: 0 18px 36px -16px rgba(15, 23, 42, 0.3); }
       .bento-tile.featured { min-height: 280px; }
-      .bento-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
-      .bento-tile:hover img { transform: scale(1.03); }
+      .bento-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+      .bento-tile:hover img { transform: scale(1.035); }
       .bento-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.3), transparent); pointer-events: none; }
       .bento-expand {
         position: absolute; top: 1rem; right: 1rem; width: 36px; height: 36px; border-radius: 0.5rem;
@@ -366,8 +416,8 @@
       }
 
       /* Lightbox Modal */
-      .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
-      .modal-dialog { width: 100%; max-width: 56rem; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 1rem; border: 1px solid var(--slate-200); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); }
+      .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 1rem; animation: modalFadeIn 0.22s ease-out both; }
+      .modal-dialog { width: 100%; max-width: 56rem; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 1rem; border: 1px solid var(--slate-200); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
       .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--slate-200); font-size: 0.875rem; color: var(--slate-500); font-weight: 500; }
       .modal-icon-btn { width: 38px; height: 38px; border-radius: 0.5rem; border: 1px solid var(--slate-200); background: #fff; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
       .modal-icon-btn:hover { border-color: var(--teal); color: var(--teal); }
@@ -395,7 +445,7 @@
       }
 
       /* Doctor Split */
-      .doctor-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 1.25rem; overflow: hidden; display: grid; }
+      .doctor-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 1.25rem; overflow: hidden; display: grid; box-shadow: 0 18px 48px -22px rgba(15, 23, 42, 0.12); }
       .doctor-bio { padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; }
       .doctor-head { display: flex; align-items: center; gap: 1rem; }
       .doctor-role { margin-top: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--slate-500); }
@@ -428,10 +478,15 @@
       /* Reviews & FAQ */
       .reviews-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
       .rating-summary { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
-      .reviews-grid { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--slate-200); display: grid; gap: 2rem; }
-      .review-card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+      .reviews-grid { margin-top: 2.75rem; padding-top: 2.5rem; border-top: 1px solid var(--slate-200); display: grid; gap: 1.5rem; }
+      .review-card {
+        margin: 0; display: flex; flex-direction: column; justify-content: space-between;
+        background: var(--bg-page); border: 1px solid rgba(226, 232, 240, 0.85); border-radius: 1rem; padding: 1.5rem;
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.26s ease, box-shadow 0.26s ease;
+      }
+      .review-card:hover { transform: translate3d(0, -2px, 0); background: #fff; box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.12); }
       .review-quote { margin: 1rem 0 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; color: var(--ink); line-height: 1.6; }
-      .review-author { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--slate-100); display: flex; align-items: center; gap: 0.75rem; }
+      .review-author { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(226, 232, 240, 0.7); display: flex; align-items: center; gap: 0.75rem; }
       .review-avatar { width: 36px; height: 36px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-dark); display: grid; place-items: center; font-weight: 700; font-size: 0.75rem; flex-shrink: 0; }
       .faq-wrap { max-width: 56rem; margin-inline: auto; }
       .faq-list { margin-top: 2.5rem; border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
@@ -444,7 +499,7 @@
       .faq-panel[data-open="true"] { grid-template-rows: 1fr; }
       .faq-panel > div { overflow: hidden; }
       .faq-answer { padding-bottom: 1.25rem; padding-right: 2rem; font-size: 0.9375rem; color: var(--slate-600); line-height: 1.65; }
-      @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+      @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; } }
 
       /* Booking & Contact */
       .book-section { background: #fff; border-top: 1px solid var(--slate-200); }
@@ -514,7 +569,7 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; will-change: auto; }
-        .animate-spotlight { animation: none; }
+        .animate-hero-img, .animate-hero-rise, .animate-spotlight, .live-dot-ping, .modal-backdrop, .modal-dialog { animation: none; }
         *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
       }
     </style>
@@ -548,7 +603,7 @@
             <path d="M12 30V17a8 8 0 0116 0v13" fill="none" stroke="#FFFFFF" stroke-width="1.75" />
             <path d="M15.5 21.5c1.3 2.2 3 3.2 4.5 3.2s3.2-1 4.5-3.2" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" />
           </svg>
-          <span>One Smile Dental Studio</span>
+          <span class="brand-title">One Smile Dental Studio</span>
         </a>
 
         <nav class="nav-links" id="spyNav" aria-label="Primary navigation">
@@ -568,6 +623,8 @@
           </button>
         </div>
       </div>
+
+      <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
       <div id="mobileDrawer" class="drawer-panel" data-open="false">
         <div>
@@ -592,7 +649,7 @@
             alt="One Smile Dental Studio modern treatment suite in DHA Phase 7, Karachi"
             referrerpolicy="no-referrer"
             fetchpriority="high"
-            class="hero-img"
+            class="hero-img animate-hero-img"
             onerror="this.remove()"
           />
           <div class="hero-scrim-top" aria-hidden="true"></div>
@@ -601,7 +658,7 @@
 
           <div class="container hero-content">
             <div class="hero-copy">
-              <div class="hero-kicker">
+              <div class="hero-kicker animate-hero-rise">
                 <span class="hero-stars tabular-nums">
                   <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
                   5.0
@@ -612,15 +669,15 @@
                 <span style="color:#5EEAD4;font-weight:600">Seher Commercial, DHA Phase 7, Karachi</span>
               </div>
 
-              <h1 class="hero-title">Dentistry that feels calm, honest, and precise.</h1>
+              <h1 class="hero-title animate-hero-rise hero-delay-1">Dentistry that feels calm, honest, and precise.</h1>
 
-              <p class="hero-sub">
+              <p class="hero-sub animate-hero-rise hero-delay-2">
                 General dentistry, cosmetic smile design, and clinical skin aesthetics led by
                 <strong>Dr. Saba Rizwan</strong>—with digital imaging and written fee estimates
                 before treatment begins.
               </p>
 
-              <ul class="hero-pledges">
+              <ul class="hero-pledges animate-hero-rise hero-delay-3">
                 <li>
                   <svg width="16" height="16" style="color:#5EEAD4" aria-hidden="true"><use href="#i-check" /></svg>
                   <span>Class-B autoclave sterile</span>
@@ -635,7 +692,7 @@
                 </li>
               </ul>
 
-              <div class="hero-cta-row">
+              <div class="hero-cta-row animate-hero-rise hero-delay-4">
                 <a href="#book" class="btn btn-teal btn-hero-primary">
                   <span>Book Appointment</span>
                   <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow" /></svg>
@@ -654,7 +711,11 @@
               <div class="status-cell">
                 <div class="status-label">Clinic status</div>
                 <div class="status-value">
-                  <svg id="statusIcon" width="16" height="16" style="color:#5EEAD4" aria-hidden="true"><use href="#i-clock" /></svg>
+                  <span id="statusLiveDot" class="live-dot-wrap" hidden aria-hidden="true">
+                    <span class="live-dot-ping"></span>
+                    <span class="live-dot-core"></span>
+                  </span>
+                  <svg id="statusIcon" width="16" height="16" style="color:#5EEAD4;flex-shrink:0" aria-hidden="true"><use href="#i-clock" /></svg>
                   <span id="statusText">Checking Karachi hours...</span>
                 </div>
               </div>
@@ -778,22 +839,22 @@
           </div>
 
           <ol class="journey-list">
-            <li class="journey-step">
+            <li class="journey-step" data-reveal="">
               <span class="journey-num tabular-nums">01</span>
               <h3>Consultation</h3>
               <p>We listen to your concern, review your dental or skin history, and answer every question calmly.</p>
             </li>
-            <li class="journey-step">
+            <li class="journey-step" data-reveal="" data-reveal-delay="1">
               <span class="journey-num tabular-nums">02</span>
               <h3>Digital scan</h3>
               <p>Precise imaging identifies the exact concern and we explain the findings clearly on screen.</p>
             </li>
-            <li class="journey-step">
+            <li class="journey-step" data-reveal="" data-reveal-delay="2">
               <span class="journey-num tabular-nums">03</span>
               <h3>Written plan &amp; care</h3>
               <p>You review a written estimate first, followed by gentle, unhurried clinical treatment.</p>
             </li>
-            <li class="journey-step">
+            <li class="journey-step" data-reveal="" data-reveal-delay="3">
               <span class="journey-num tabular-nums">04</span>
               <h3>Follow-up care</h3>
               <p>Clear aftercare instructions and a scheduled check-in ensure your recovery stays on track.</p>
@@ -906,7 +967,7 @@
           </div>
 
           <div class="reviews-grid">
-            <figure class="review-card">
+            <figure class="review-card" data-reveal="">
               <div>
                 <div style="display:flex;gap:2px;color:#F59E0B" aria-label="5 out of 5 stars">
                   <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
@@ -928,7 +989,7 @@
               </figcaption>
             </figure>
 
-            <figure class="review-card">
+            <figure class="review-card" data-reveal="" data-reveal-delay="1">
               <div>
                 <div style="display:flex;gap:2px;color:#F59E0B" aria-label="5 out of 5 stars">
                   <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
@@ -950,7 +1011,7 @@
               </figcaption>
             </figure>
 
-            <figure class="review-card">
+            <figure class="review-card" data-reveal="" data-reveal-delay="2">
               <div>
                 <div style="display:flex;gap:2px;color:#F59E0B" aria-label="5 out of 5 stars">
                   <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
@@ -1326,6 +1387,7 @@
         function updateKarachiStatus() {
           var textEl = document.getElementById('statusText');
           var iconEl = document.getElementById('statusIcon');
+          var dotEl = document.getElementById('statusLiveDot');
           if (!textEl) return;
 
           try {
@@ -1348,7 +1410,11 @@
             var isOpen = openDay && mins >= 660 && mins < 1260;
 
             textEl.textContent = isOpen ? 'Open now · Closes 9:00 PM' : 'Closed · Opens Mon–Sat 11:00 AM';
-            if (iconEl) iconEl.style.color = isOpen ? '#5EEAD4' : '#CBD5E1';
+            if (dotEl && iconEl) {
+              dotEl.hidden = !isOpen;
+              iconEl.hidden = isOpen;
+              iconEl.style.color = '#CBD5E1';
+            }
           } catch (_e) {
             textEl.textContent = 'Mon – Sat, 11:00 AM – 9:00 PM';
           }
@@ -1378,8 +1444,9 @@
           });
         }
 
-        // Navbar scroll background & mobile drawer
+        // Navbar scroll background, 2026 scroll progress & mobile drawer
         var siteHeader = document.getElementById('siteHeader');
+        var scrollProgressEl = document.getElementById('scrollProgress');
         var menuBtn = document.getElementById('menuBtn');
         var drawer = document.getElementById('mobileDrawer');
         var menuIconPath = document.getElementById('menuIconPath');
@@ -1387,8 +1454,14 @@
 
         function syncHeaderState() {
           if (!siteHeader) return;
-          var solid = window.scrollY > 24 || menuOpen;
+          var y = window.scrollY;
+          var solid = y > 24 || menuOpen;
           siteHeader.classList.toggle('is-scrolled', solid);
+          if (scrollProgressEl) {
+            var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            var pct = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+            scrollProgressEl.style.transform = 'scale3d(' + pct + ', 1, 1)';
+          }
         }
 
         function setMenu(open) {
@@ -1606,7 +1679,7 @@
 
             spotlightWrap.innerHTML =
               '<div class="spotlight-card animate-spotlight">' +
-              '<div class="spotlight-media"><img src="' + spotlight.img + '" alt="' + escapeHtml(spotlight.alt) + '" referrerpolicy="no-referrer" /></div>' +
+              '<div class="spotlight-media"><img src="' + spotlight.img + '" alt="' + escapeHtml(spotlight.alt) + '" referrerpolicy="no-referrer" /><div class="spotlight-badge tabular-nums">' + escapeHtml(spotlight.duration) + '</div></div>' +
               '<div class="spotlight-body">' +
               '<div>' +
               '<div class="spotlight-meta"><span class="spotlight-cat">' + escapeHtml(spotlight.catLabel) + '</span><span aria-hidden="true">·</span><span class="tabular-nums">' + escapeHtml(spotlight.duration) + '</span></div>' +
