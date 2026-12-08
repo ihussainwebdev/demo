@@ -1,1 +1,1806 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Smile Dental Studio | Dental &amp; Aesthetic Clinic, DHA Phase 7, Karachi</title>
+    <meta
+      name="description"
+      content="One Smile Dental Studio by Dr. Saba Rizwan — gentle general dentistry, cosmetic smile care, and skin aesthetics in DHA Phase 7, Karachi."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-page: #FAFAFA;
+        --bg-white: #FFFFFF;
+        --bg-soft: #F8FAFC;
+        --ink: #0F172A;
+        --slate-700: #334155;
+        --slate-600: #475569;
+        --slate-500: #64748B;
+        --slate-400: #94A3B8;
+        --slate-300: #CBD5E1;
+        --slate-200: #E2E8F0;
+        --slate-100: #F1F5F9;
+        --teal: #0D9488;
+        --teal-dark: #0F766E;
+        --teal-soft: #E6F4F2;
+        --teal-light: #5EEAD4;
+        --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
 
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+      body {
+        margin: 0;
+        background-color: var(--bg-page);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); letter-spacing: -0.02em; }
+      p { margin: 0; }
+      ul, ol { margin: 0; padding: 0; list-style: none; }
+      a { color: inherit; text-decoration: none; }
+      button, input, select { font: inherit; }
+      img { display: block; max-width: 100%; }
+      [hidden] { display: none !important; }
+      :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      .tabular-nums { font-variant-numeric: tabular-nums; }
+      .container { max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+      @media (min-width: 640px) { .container { padding-inline: 1.5rem; } }
+
+      /* Compositor-only zero-lag scroll reveal */
+      .js-reveal [data-reveal] {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0);
+        transition: opacity 0.46s var(--ease-out), transform 0.46s var(--ease-out);
+        will-change: opacity, transform;
+      }
+      .js-reveal [data-reveal="visible"] {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        will-change: auto;
+      }
+      .js-reveal [data-reveal-delay="1"] { transition-delay: 60ms; }
+      @keyframes spotlightIn {
+        from { opacity: 0; transform: translate3d(0, 6px, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      .animate-spotlight { animation: spotlightIn 0.24s var(--ease-out) both; }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--slate-200);
+      }
+      .header-inner { height: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+      .brand-link {
+        display: flex; align-items: center; gap: 0.5rem;
+        font-family: var(--font-display); font-weight: 700; font-size: 0.875rem;
+        letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; flex-shrink: 0;
+      }
+      .brand-icon { width: 28px; height: 28px; flex-shrink: 0; }
+      .nav-links { display: none; align-items: center; gap: 1.35rem; font-size: 0.875rem; font-weight: 500; color: var(--slate-600); }
+      .nav-link { padding-block: 0.25rem; white-space: nowrap; flex-shrink: 0; border-bottom: 2px solid transparent; transition: color 0.18s ease, border-color 0.18s ease; }
+      .nav-link:hover { color: var(--ink); border-bottom-color: var(--slate-300); }
+      .nav-link.active { color: var(--teal-dark); border-bottom-color: var(--teal); }
+      .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        border-radius: 0.5rem; font-weight: 600; cursor: pointer; border: 1px solid transparent;
+        white-space: nowrap; transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+      }
+      .btn:active { transform: scale(0.985); }
+      .btn-teal { background: var(--teal); color: #fff; }
+      .btn-teal:hover { background: var(--teal-dark); }
+      .btn-header { padding: 0.5rem 0.85rem; font-size: 0.75rem; min-height: 40px; }
+      .menu-btn {
+        width: 44px; height: 44px; border-radius: 0.5rem; border: 1px solid var(--slate-200);
+        background: #fff; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      }
+      .menu-btn:hover { background: var(--bg-soft); }
+      .drawer-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s var(--ease-out); }
+      .drawer-panel[data-open="true"] { grid-template-rows: 1fr; }
+      .drawer-panel > div { overflow: hidden; }
+      .mobile-nav { padding: 0.5rem 1rem 1rem; border-top: 1px solid var(--slate-100); background: #fff; display: flex; flex-direction: column; gap: 0.25rem; }
+      .mobile-nav a { padding: 0.75rem; border-radius: 0.5rem; font-size: 0.95rem; font-weight: 500; color: var(--slate-700); }
+      .mobile-nav a:hover { background: var(--bg-soft); color: var(--ink); }
+      .mobile-nav .mobile-call { margin-top: 0.5rem; border: 1px solid var(--slate-200); text-align: center; font-weight: 600; font-size: 0.875rem; color: var(--ink); }
+      @media (min-width: 640px) {
+        .brand-link { gap: 0.625rem; font-size: 1.125rem; }
+        .brand-icon { width: 30px; height: 30px; }
+        .btn-header { padding: 0.5rem 1rem; font-size: 0.875rem; }
+      }
+      @media (min-width: 768px) {
+        .header-inner { gap: 2rem; }
+        .nav-links { display: flex; }
+        .menu-btn, .drawer-panel { display: none; }
+      }
+
+      /* Full-Image Hero */
+      .hero-section { background: #fff; border-bottom: 1px solid var(--slate-200); }
+      .hero-banner {
+        position: relative; width: 100%; min-height: 540px; background: var(--ink);
+        color: #fff; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+      .hero-scrim-main {
+        position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(9, 15, 28, 0.85), rgba(15, 23, 42, 0.65), rgba(9, 15, 28, 0.9));
+      }
+      .hero-scrim-bottom {
+        position: absolute; inset-inline: 0; bottom: 0; height: 11rem; pointer-events: none;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.3), transparent);
+      }
+      .hero-content { position: relative; width: 100%; padding-top: 3.5rem; padding-bottom: 3rem; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+      .hero-copy { max-width: 42rem; }
+      .hero-kicker { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.625rem; font-size: 0.75rem; font-weight: 500; color: var(--slate-200); }
+      .hero-stars { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 700; color: #FBBF24; }
+      .hero-title { margin-top: 1.25rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; font-size: clamp(2.4rem, 5vw, 4.35rem); color: #fff; text-wrap: balance; }
+      .hero-sub { margin-top: 1.25rem; font-size: 1rem; color: var(--slate-200); max-width: 36rem; line-height: 1.65; }
+      .hero-sub strong { color: #fff; font-weight: 600; }
+      .hero-pledges { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.8rem; font-weight: 500; color: var(--slate-200); }
+      .hero-pledges li { display: inline-flex; align-items: center; gap: 0.4rem; }
+      .hero-cta-row { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+      .btn-hero-primary { padding: 0.875rem 1.5rem; min-height: 48px; font-size: 0.95rem; }
+      .btn-hero-glass {
+        padding: 0.875rem 1.25rem; min-height: 48px; font-size: 0.95rem;
+        border-color: rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(8px); color: #fff;
+      }
+      .btn-hero-glass:hover { background: #fff; color: var(--ink); }
+      .hero-text-link { padding: 0.5rem 0.75rem; min-height: 44px; display: inline-flex; align-items: center; font-size: 0.875rem; font-weight: 600; color: var(--slate-200); text-decoration: underline; text-underline-offset: 4px; }
+      .hero-text-link:hover { color: #fff; }
+      .hero-status-bar {
+        position: relative; border-top: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 0.875rem;
+      }
+      .hero-status-grid { display: grid; grid-template-columns: 1fr; }
+      .status-cell { padding: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+      .status-cell:last-child { border-bottom: none; }
+      .status-label { font-size: 0.75rem; color: var(--slate-300); }
+      .status-value { margin-top: 0.25rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 0.5rem; }
+      @media (min-width: 640px) {
+        .hero-banner { min-height: 620px; }
+        .hero-content { padding-top: 5rem; padding-bottom: 4rem; }
+        .hero-kicker { font-size: 0.875rem; }
+        .hero-sub { font-size: 1.125rem; }
+        .hero-pledges { font-size: 0.875rem; }
+        .hero-status-grid { grid-template-columns: repeat(2, 1fr); }
+        .status-cell { padding-inline: 1.5rem; }
+        .status-cell:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.15); }
+        .status-cell:nth-child(3) { border-bottom: none; }
+      }
+      @media (min-width: 1024px) {
+        .hero-banner { min-height: 700px; }
+        .hero-scrim-main { background: linear-gradient(to right, rgba(9, 15, 28, 0.92), rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.15)); }
+        .hero-content { padding-top: 7rem; padding-bottom: 5rem; }
+        .hero-status-grid { grid-template-columns: repeat(4, 1fr); }
+        .status-cell { border-bottom: none; border-right: 1px solid rgba(255, 255, 255, 0.15); }
+        .status-cell:last-child { border-right: none; }
+      }
+
+      /* Instant Triage Bar */
+      .triage-wrap { padding-block: 2rem; }
+      .triage-box { background: var(--ink); color: #fff; border-radius: 1rem; padding: 1.25rem; border: 1px solid #1E293B; display: grid; gap: 1.5rem; align-items: center; }
+      .triage-eyebrow { font-size: 0.75rem; font-weight: 600; color: var(--teal-light); }
+      .triage-title { margin-top: 0.25rem; font-size: 1.15rem; font-weight: 700; }
+      .triage-sub { margin-top: 0.25rem; font-size: 0.85rem; color: var(--slate-300); }
+      .triage-controls { display: flex; flex-direction: column; gap: 0.75rem; }
+      .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .sym-chip {
+        display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.5rem 0.75rem; min-height: 36px;
+        border-radius: 0.5rem; font-size: 0.75rem; font-weight: 500; background: rgba(255, 255, 255, 0.1);
+        color: var(--slate-200); border: 1px solid rgba(255, 255, 255, 0.15); cursor: pointer;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      }
+      .sym-chip:hover { border-color: var(--teal-light); color: #fff; }
+      .sym-chip[aria-pressed="true"] { background: var(--teal); color: #fff; border-color: var(--teal); }
+      .urg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-top: 0.25rem; }
+      .urg-label { font-size: 0.75rem; color: var(--slate-400); margin-right: 0.25rem; }
+      .urg-chip {
+        padding: 0.4rem 0.75rem; min-height: 34px; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 600;
+        background: rgba(255, 255, 255, 0.05); color: var(--slate-300); border: 1px solid rgba(255, 255, 255, 0.15); cursor: pointer;
+        transition: background-color 0.16s ease, color 0.16s ease;
+      }
+      .urg-chip[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+      .triage-actions { display: flex; flex-direction: column; gap: 0.5rem; }
+      .triage-btn-row { display: flex; align-items: center; gap: 0.5rem; }
+      .triage-wa-btn { flex: 1; padding: 0.75rem 1rem; min-height: 44px; font-size: 0.875rem; }
+      .triage-copy-btn { padding: 0.75rem 0.875rem; min-height: 44px; border-color: rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.05); color: #fff; }
+      .triage-copy-btn:hover { background: #fff; color: var(--ink); }
+      .triage-hint { font-size: 0.75rem; min-height: 1rem; color: var(--slate-400); }
+      .triage-hint.error { color: #FDA4AF; font-weight: 500; }
+      @media (min-width: 640px) { .triage-wrap { padding-block: 2.5rem; } .triage-box { padding: 1.75rem; } }
+      @media (min-width: 1024px) { .triage-box { grid-template-columns: 4fr 5fr 3fr; } }
+
+      /* Shared Section Headings */
+      .section-pad { padding-block: 4rem; }
+      @media (min-width: 1024px) { .section-pad { padding-block: 6rem; } }
+      .section-eyebrow { font-size: 0.75rem; font-weight: 600; color: var(--teal-dark); }
+      .section-heading { margin-top: 0.5rem; font-size: 1.875rem; font-weight: 800; color: var(--ink); text-wrap: balance; }
+      @media (min-width: 640px) { .section-heading { font-size: 2.25rem; } }
+      .section-desc { margin-top: 0.75rem; color: var(--slate-600); max-width: 36rem; line-height: 1.65; }
+
+      /* Treatments Spotlight & Index Grid */
+      .treatments-top { display: flex; flex-direction: column; gap: 1.5rem; }
+      @media (min-width: 768px) { .treatments-top { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+      .tab-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; padding: 0.25rem; background: var(--slate-100); border: 1px solid var(--slate-200); border-radius: 0.75rem; align-self: flex-start; }
+      .cat-tab { padding: 0.5rem 0.875rem; min-height: 38px; border-radius: 0.5rem; border: none; background: transparent; font-size: 0.8rem; font-weight: 600; color: var(--slate-600); cursor: pointer; white-space: nowrap; transition: background-color 0.16s ease, color 0.16s ease; }
+      .cat-tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.7); }
+      .cat-tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+      .spotlight-card { margin-top: 2.5rem; background: #fff; border: 1px solid var(--slate-200); border-radius: 1.25rem; overflow: hidden; display: grid; }
+      .spotlight-media { position: relative; min-height: 240px; background: var(--slate-100); }
+      .spotlight-media img { width: 100%; height: 100%; object-fit: cover; }
+      .spotlight-body { padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+      .spotlight-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 500; color: var(--slate-500); }
+      .spotlight-cat { color: var(--teal-dark); font-weight: 600; }
+      .spotlight-title { margin-top: 0.75rem; font-size: 1.5rem; font-weight: 800; color: var(--ink); }
+      .spotlight-desc { margin-top: 0.75rem; font-size: 0.95rem; color: var(--slate-600); line-height: 1.65; }
+      .spotlight-includes { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--slate-200); }
+      .includes-label { font-size: 0.75rem; font-weight: 600; color: var(--slate-500); margin-bottom: 0.75rem; }
+      .includes-list { display: grid; gap: 0.625rem; }
+      .includes-list li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--ink); }
+      .spotlight-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding-top: 0.5rem; }
+      .btn-outline { border-color: var(--slate-300); background: #fff; color: var(--ink); padding: 0.75rem 1rem; min-height: 44px; font-size: 0.875rem; }
+      .btn-outline:hover { border-color: var(--teal); color: var(--teal-dark); }
+      .btn-spot-primary { padding: 0.75rem 1.25rem; min-height: 44px; font-size: 0.875rem; }
+      .treatment-index-grid { margin-top: 2rem; display: grid; gap: 1rem; }
+      .svc-card-btn {
+        text-align: left; border-radius: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--slate-200);
+        background: #fff; color: var(--ink); display: flex; align-items: flex-start; gap: 1rem; cursor: pointer;
+        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+      }
+      .svc-card-btn:hover { border-color: var(--teal); }
+      .svc-card-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .svc-thumb { width: 5rem; height: 5rem; border-radius: 0.75rem; overflow: hidden; background: var(--slate-100); flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.1); }
+      .svc-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s var(--ease-out); }
+      .svc-card-btn:hover .svc-thumb img { transform: scale(1.05); }
+      .svc-info { min-width: 0; flex: 1; }
+      .svc-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; }
+      .svc-cat { font-weight: 600; color: var(--teal-dark); }
+      .svc-card-btn[aria-pressed="true"] .svc-cat { color: var(--teal-light); }
+      .svc-num { font-family: var(--font-display); font-weight: 700; color: var(--slate-400); }
+      .svc-title { margin-top: 0.25rem; font-weight: 700; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .svc-desc { margin-top: 0.25rem; font-size: 0.75rem; line-height: 1.5; color: var(--slate-600); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .svc-card-btn[aria-pressed="true"] .svc-desc { color: var(--slate-300); }
+      @media (min-width: 640px) {
+        .spotlight-media { min-height: 320px; }
+        .spotlight-body { padding: 2.25rem; }
+        .spotlight-title { font-size: 1.875rem; }
+        .includes-list { grid-template-columns: repeat(2, 1fr); }
+        .treatment-index-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (min-width: 1024px) {
+        .spotlight-card { grid-template-columns: 1fr 1fr; border-radius: 1.5rem; }
+        .spotlight-media { min-height: 380px; }
+        .spotlight-body { padding: 2.75rem; }
+        .treatment-index-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+
+      /* Studio Tour Bento Gallery */
+      .studio-section { padding-bottom: 4rem; }
+      @media (min-width: 1024px) { .studio-section { padding-bottom: 5rem; } }
+      .studio-top { display: flex; flex-direction: column; gap: 1rem; }
+      @media (min-width: 768px) { .studio-top { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+      .studio-count { font-size: 0.85rem; font-weight: 500; color: var(--slate-500); }
+      .bento-grid { margin-top: 2.25rem; display: grid; grid-template-columns: 1fr; gap: 1rem; }
+      .bento-tile {
+        position: relative; border-radius: 1rem; overflow: hidden; background: var(--ink); color: #fff;
+        border: 1px solid var(--slate-200); text-align: left; cursor: pointer; min-height: 220px; display: block;
+      }
+      .bento-tile.featured { min-height: 280px; }
+      .bento-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
+      .bento-tile:hover img { transform: scale(1.03); }
+      .bento-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.3), transparent); pointer-events: none; }
+      .bento-expand {
+        position: absolute; top: 1rem; right: 1rem; width: 36px; height: 36px; border-radius: 0.5rem;
+        background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff; display: flex; align-items: center; justify-content: center; transition: background-color 0.18s ease, border-color 0.18s ease;
+      }
+      .bento-tile:hover .bento-expand { background: var(--teal); border-color: var(--teal); }
+      .bento-text { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.25rem; }
+      .bento-area { font-size: 0.75rem; font-weight: 500; color: var(--teal-light); }
+      .bento-title { margin-top: 0.25rem; font-size: 1.15rem; font-weight: 700; color: #fff; }
+      .bento-caption { margin-top: 0.375rem; font-size: 0.85rem; color: var(--slate-200); line-height: 1.5; max-width: 32rem; }
+      @media (min-width: 768px) {
+        .bento-grid { grid-template-columns: repeat(12, 1fr); }
+        .bento-tile.featured { grid-column: span 7; grid-row: span 2; min-height: 416px; }
+        .bento-tile.side-top { grid-column: span 5; min-height: 200px; }
+        .bento-tile.bottom-wide { grid-column: span 6; min-height: 230px; }
+        .bento-text { padding: 1.5rem; }
+      }
+
+      /* Lightbox Modal */
+      .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+      .modal-dialog { width: 100%; max-width: 56rem; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 1rem; border: 1px solid var(--slate-200); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); }
+      .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--slate-200); font-size: 0.875rem; color: var(--slate-500); font-weight: 500; }
+      .modal-icon-btn { width: 38px; height: 38px; border-radius: 0.5rem; border: 1px solid var(--slate-200); background: #fff; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+      .modal-icon-btn:hover { border-color: var(--teal); color: var(--teal); }
+      .modal-media { aspect-ratio: 16 / 10; background: var(--ink); }
+      .modal-media img { width: 100%; height: 100%; object-fit: cover; }
+      .modal-footer { padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+      @media (min-width: 640px) { .modal-footer { flex-direction: row; align-items: center; justify-content: space-between; } }
+      .modal-nav { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+
+      /* Journey */
+      .surface-white-band { background: #fff; border-block: 1px solid var(--slate-200); }
+      .journey-top { display: flex; flex-direction: column; gap: 1rem; }
+      @media (min-width: 768px) { .journey-top { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+      .journey-list { margin-top: 3rem; display: grid; border-top: 1px solid var(--slate-200); }
+      .journey-step { padding-top: 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--slate-200); }
+      .journey-num { font-family: var(--font-display); font-size: 2.25rem; font-weight: 800; color: var(--teal); }
+      .journey-step h3 { margin-top: 1rem; font-size: 1.125rem; font-weight: 700; }
+      .journey-step p { margin-top: 0.5rem; font-size: 0.875rem; color: var(--slate-600); line-height: 1.6; }
+      @media (min-width: 640px) { .journey-list { grid-template-columns: repeat(2, 1fr); } .journey-step { padding-right: 1.5rem; } }
+      @media (min-width: 1024px) {
+        .journey-list { grid-template-columns: repeat(4, 1fr); }
+        .journey-step { border-bottom: none; border-right: 1px solid var(--slate-200); padding-inline: 1.5rem; }
+        .journey-step:first-child { padding-left: 0; }
+        .journey-step:last-child { padding-right: 0; border-right: none; }
+      }
+
+      /* Doctor Split */
+      .doctor-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 1.25rem; overflow: hidden; display: grid; }
+      .doctor-bio { padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; }
+      .doctor-head { display: flex; align-items: center; gap: 1rem; }
+      .doctor-role { margin-top: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--slate-500); }
+      .doctor-text { margin-top: 1.5rem; color: var(--slate-600); line-height: 1.7; }
+      .doctor-pledges { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--slate-200); display: flex; flex-direction: column; gap: 1rem; font-size: 0.92rem; color: var(--slate-700); }
+      .doctor-pledges li { display: flex; align-items: flex-start; gap: 0.75rem; }
+      .doctor-studio-col { border-top: 1px solid var(--slate-200); display: flex; flex-direction: column; }
+      .doctor-photo-box { position: relative; min-height: 240px; background: var(--ink); flex: 1; }
+      .doctor-photo-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .doctor-photo-scrim { position: absolute; inset-inline: 0; bottom: 0; height: 7rem; background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent); }
+      .doctor-photo-caption { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; color: #fff; }
+      .doctor-features { display: grid; background: var(--bg-soft); border-top: 1px solid var(--slate-200); }
+      .doctor-feat { padding: 1.25rem; border-top: 1px solid var(--slate-200); }
+      .doctor-feat:first-child { border-top: none; }
+      .doctor-feat h4 { margin-top: 0.625rem; font-size: 0.875rem; font-weight: 700; }
+      .doctor-feat p { margin-top: 0.25rem; font-size: 0.85rem; color: var(--slate-600); line-height: 1.55; }
+      @media (min-width: 640px) {
+        .doctor-bio { padding: 2.5rem; }
+        .doctor-features { grid-template-columns: repeat(2, 1fr); }
+        .doctor-feat { padding: 1.5rem; }
+        .doctor-feat:nth-child(2) { border-top: none; }
+        .doctor-feat:nth-child(odd) { border-right: 1px solid var(--slate-200); }
+      }
+      @media (min-width: 1024px) {
+        .doctor-card { grid-template-columns: 1fr 1fr; border-radius: 1.5rem; }
+        .doctor-bio { padding: 3rem; }
+        .doctor-studio-col { border-top: none; border-left: 1px solid var(--slate-200); }
+      }
+
+      /* Reviews & FAQ */
+      .reviews-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+      .rating-summary { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+      .reviews-grid { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--slate-200); display: grid; gap: 2rem; }
+      .review-card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+      .review-quote { margin: 1rem 0 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; color: var(--ink); line-height: 1.6; }
+      .review-author { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--slate-100); display: flex; align-items: center; gap: 0.75rem; }
+      .review-avatar { width: 36px; height: 36px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-dark); display: grid; place-items: center; font-weight: 700; font-size: 0.75rem; flex-shrink: 0; }
+      .faq-wrap { max-width: 56rem; margin-inline: auto; }
+      .faq-list { margin-top: 2.5rem; border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
+      .faq-item + .faq-item { border-top: 1px solid var(--slate-200); }
+      .faq-btn { width: 100%; background: transparent; border: none; padding-block: 1.25rem; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-align: left; font-weight: 600; font-size: 1rem; color: var(--ink); cursor: pointer; }
+      .faq-btn:hover { color: var(--teal-dark); }
+      .faq-plus { color: var(--teal); flex-shrink: 0; transition: transform 0.2s var(--ease-out); }
+      .faq-btn[aria-expanded="true"] .faq-plus { transform: rotate(45deg); }
+      .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s var(--ease-out); }
+      .faq-panel[data-open="true"] { grid-template-rows: 1fr; }
+      .faq-panel > div { overflow: hidden; }
+      .faq-answer { padding-bottom: 1.25rem; padding-right: 2rem; font-size: 0.9375rem; color: var(--slate-600); line-height: 1.65; }
+      @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+
+      /* Booking & Contact */
+      .book-section { background: #fff; border-top: 1px solid var(--slate-200); }
+      .book-grid { display: grid; gap: 2rem; align-items: start; }
+      .booking-form { margin-top: 2rem; display: grid; gap: 1rem; }
+      .field-label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+      .field-input { margin-top: 0.375rem; width: 100%; min-height: 44px; padding: 0.625rem 0.875rem; border-radius: 0.5rem; border: 1px solid var(--slate-300); background: #fff; color: var(--ink); font-size: 0.9375rem; }
+      .field-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18); }
+      .form-err { font-size: 0.875rem; font-weight: 500; color: #DC2626; }
+      .booking-confirm { margin-top: 2rem; background: rgba(230, 244, 242, 0.55); border: 1px solid rgba(13, 148, 136, 0.3); border-radius: 1rem; padding: 1.5rem; }
+      .confirm-pre { margin: 1rem 0 0; padding: 1rem; border-radius: 0.75rem; background: #fff; border: 1px solid var(--slate-200); font-family: var(--font-sans); font-size: 0.875rem; color: var(--slate-700); white-space: pre-wrap; line-height: 1.6; }
+      .clinic-card { background: var(--bg-soft); border: 1px solid var(--slate-200); border-radius: 1rem; padding: 1.5rem; }
+      .clinic-card-img { margin-bottom: 1.5rem; border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--slate-200); aspect-ratio: 16 / 9; }
+      .clinic-card-img img { width: 100%; height: 100%; object-fit: cover; }
+      .clinic-meta-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.9375rem; color: var(--slate-700); }
+      .clinic-meta-list li { display: flex; align-items: flex-start; gap: 0.875rem; }
+      .clinic-card-actions { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--slate-200); display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      .btn-dark { background: var(--ink); color: #fff; padding: 0.65rem 1rem; min-height: 44px; font-size: 0.875rem; flex: 1; }
+      .btn-dark:hover { background: var(--teal-dark); }
+      @media (min-width: 640px) { .booking-form { grid-template-columns: repeat(2, 1fr); } .span-2 { grid-column: span 2; } .clinic-card { padding: 2rem; } }
+      @media (min-width: 1024px) { .book-grid { grid-template-columns: 7fr 5fr; gap: 3rem; } }
+
+      /* Pure Black Footer */
+      .site-footer { background: #000000; color: #FFFFFF; border-top: 1px solid #262626; }
+      .footer-grid { padding-block: 3.5rem; display: grid; gap: 2.25rem; }
+      .footer-title { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; color: #fff; }
+      .footer-copy { margin-top: 0.75rem; font-size: 0.875rem; color: #D4D4D8; line-height: 1.6; }
+      .footer-wa-btn { margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; min-height: 42px; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.3); font-size: 0.875rem; font-weight: 600; color: #fff; transition: background-color 0.18s ease, color 0.18s ease; }
+      .footer-wa-btn:hover { background: #fff; color: #000; }
+      .footer-col-heading { font-size: 0.875rem; font-weight: 700; margin-bottom: 1rem; color: #fff; }
+      .footer-links { display: flex; flex-direction: column; gap: 0.625rem; font-size: 0.875rem; color: #D4D4D8; }
+      .footer-links a:hover { color: #fff; }
+      .footer-bottom { border-top: 1px solid #262626; padding-block: 1.25rem; font-size: 0.75rem; color: #A1A1AA; display: flex; flex-direction: column; gap: 0.5rem; }
+      @media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } .footer-bottom { flex-direction: row; justify-content: space-between; } }
+      @media (min-width: 1024px) { .footer-grid { grid-template-columns: repeat(4, 1fr); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; will-change: auto; }
+        .animate-spotlight { animation: none; }
+        *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Inline SVG Icon Sprite -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9L12 2.5z" fill="currentColor"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.8 7-11a7 7 0 10-14 0c0 5.2 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+        <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.7-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.2" fill="currentColor"/></symbol>
+      </defs>
+    </svg>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link" aria-label="One Smile Dental Studio home">
+          <svg class="brand-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="10" fill="#0F172A" />
+            <path d="M12 30V17a8 8 0 0116 0v13" fill="none" stroke="#FFFFFF" stroke-width="1.75" />
+            <path d="M15.5 21.5c1.3 2.2 3 3.2 4.5 3.2s3.2-1 4.5-3.2" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>One Smile Dental Studio</span>
+        </a>
+
+        <nav class="nav-links" id="spyNav" aria-label="Primary navigation">
+          <a class="nav-link" href="#treatments">Treatments</a>
+          <a class="nav-link" href="#studio">Studio Tour</a>
+          <a class="nav-link" href="#doctor">Dr. Saba</a>
+          <a class="nav-link" href="#reviews">Reviews</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#book" class="btn btn-teal btn-header">Book Visit</a>
+          <button type="button" id="menuBtn" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path id="menuIconPath" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileDrawer" class="drawer-panel" data-open="false">
+        <div>
+          <nav class="mobile-nav" aria-label="Mobile navigation">
+            <a href="#treatments">Treatments</a>
+            <a href="#studio">Studio Tour</a>
+            <a href="#doctor">Dr. Saba</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#faq">FAQ</a>
+            <a class="mobile-call" href="tel:+923193558304">Call 0319 3558304</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Full-Bleed Full-Image Hero -->
+      <section id="top" class="hero-section">
+        <div class="hero-banner">
+          <img
+            src="https://images.unsplash.com/photo-1643660527071-52e37cf7c7ea?auto=format&fit=crop&w=1800&q=80"
+            alt="One Smile Dental Studio modern treatment suite in DHA Phase 7, Karachi"
+            referrerpolicy="no-referrer"
+            fetchpriority="high"
+            class="hero-img"
+            onerror="this.remove()"
+          />
+          <div class="hero-scrim-main" aria-hidden="true"></div>
+          <div class="hero-scrim-bottom" aria-hidden="true"></div>
+
+          <div class="container hero-content">
+            <div class="hero-copy">
+              <div class="hero-kicker">
+                <span class="hero-stars tabular-nums">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  5.0
+                </span>
+                <span style="color:#94A3B8" aria-hidden="true">·</span>
+                <span>20+ verified Google reviews</span>
+                <span style="color:#94A3B8" aria-hidden="true">·</span>
+                <span style="color:#5EEAD4;font-weight:600">Seher Commercial, DHA Phase 7, Karachi</span>
+              </div>
+
+              <h1 class="hero-title">Dentistry that feels calm, honest, and precise.</h1>
+
+              <p class="hero-sub">
+                General dentistry, cosmetic smile design, and clinical skin aesthetics led by
+                <strong>Dr. Saba Rizwan</strong>—with digital imaging and written fee estimates
+                before treatment begins.
+              </p>
+
+              <ul class="hero-pledges">
+                <li>
+                  <svg width="16" height="16" style="color:#5EEAD4" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span>Class-B autoclave sterile</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" style="color:#5EEAD4" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span>Written fee estimate upfront</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" style="color:#5EEAD4" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span>Open Mon–Sat until 9:00 PM</span>
+                </li>
+              </ul>
+
+              <div class="hero-cta-row">
+                <a href="#book" class="btn btn-teal btn-hero-primary">
+                  <span>Book Appointment</span>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+                <a href="tel:+923193558304" class="btn btn-hero-glass tabular-nums">
+                  <svg width="16" height="16" style="color:#5EEAD4" aria-hidden="true"><use href="#i-phone" /></svg>
+                  0319 3558304
+                </a>
+                <a href="#studio" class="hero-text-link">Tour the studio</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-status-bar">
+            <div class="container hero-status-grid">
+              <div class="status-cell">
+                <div class="status-label">Clinic status</div>
+                <div class="status-value">
+                  <svg id="statusIcon" width="16" height="16" style="color:#5EEAD4" aria-hidden="true"><use href="#i-clock" /></svg>
+                  <span id="statusText">Checking Karachi hours...</span>
+                </div>
+              </div>
+              <div class="status-cell">
+                <div class="status-label">Opening hours</div>
+                <div class="status-value tabular-nums">Mon – Sat, 11:00 AM – 9:00 PM</div>
+              </div>
+              <div class="status-cell">
+                <div class="status-label">Patient rating</div>
+                <div class="status-value tabular-nums">
+                  <svg width="16" height="16" style="color:#5EEAD4" aria-hidden="true"><use href="#i-shield" /></svg>
+                  <span>5.0 / 5.0 · 20+ Google reviews</span>
+                </div>
+              </div>
+              <div class="status-cell">
+                <div class="status-label">Studio address</div>
+                <div class="status-value">
+                  <svg width="16" height="16" style="color:#5EEAD4" aria-hidden="true"><use href="#i-pin" /></svg>
+                  <span>Seher Commercial, DHA Phase 7, Karachi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Clinic Triage Bar -->
+        <div class="container triage-wrap">
+          <div class="triage-box">
+            <div>
+              <div class="triage-eyebrow">Instant clinic triage</div>
+              <h2 class="triage-title">What brings you in today?</h2>
+              <p class="triage-sub">Select one or more concerns to generate a ready-to-send WhatsApp message.</p>
+            </div>
+
+            <div class="triage-controls">
+              <div class="chip-row" id="symChips" role="group" aria-label="Select dental or skin concern">
+                <button type="button" class="sym-chip" aria-pressed="false">Tooth pain</button>
+                <button type="button" class="sym-chip" aria-pressed="false">Sensitivity</button>
+                <button type="button" class="sym-chip" aria-pressed="false">Bleeding gums</button>
+                <button type="button" class="sym-chip" aria-pressed="false">Yellow teeth</button>
+                <button type="button" class="sym-chip" aria-pressed="false">Crooked teeth</button>
+                <button type="button" class="sym-chip" aria-pressed="false">Skin concern</button>
+                <button type="button" class="sym-chip" aria-pressed="false">Routine check-up</button>
+              </div>
+              <div class="urg-row" id="urgChips">
+                <span class="urg-label">Timing:</span>
+                <button type="button" class="urg-chip" aria-pressed="true">Today</button>
+                <button type="button" class="urg-chip" aria-pressed="false">This week</button>
+                <button type="button" class="urg-chip" aria-pressed="false">Just enquiring</button>
+              </div>
+            </div>
+
+            <div class="triage-actions">
+              <div class="triage-btn-row">
+                <a id="triageWaLink" href="https://wa.me/923193558304" target="_blank" rel="noopener noreferrer" class="btn btn-teal triage-wa-btn">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-wa" /></svg>
+                  Send on WhatsApp
+                </a>
+                <button type="button" id="triageCopyBtn" class="btn triage-copy-btn" aria-label="Copy prepared WhatsApp message">
+                  <svg id="triageCopyIcon" width="16" height="16" aria-hidden="true"><use href="#i-copy" /></svg>
+                </button>
+              </div>
+              <p id="triageHint" class="triage-hint">Tap any concern to prepare message.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Treatments Section -->
+      <section id="treatments" class="container section-pad">
+        <div data-reveal="" class="treatments-top">
+          <div>
+            <p class="section-eyebrow">Clinical services</p>
+            <h2 class="section-heading">Treatments designed around comfort &amp; clarity</h2>
+            <p class="section-desc">
+              Browse our dental and skin aesthetic services. Select any treatment below to inspect
+              what is included or reserve your visit directly.
+            </p>
+          </div>
+
+          <div class="tab-group" id="catTabs" role="tablist" aria-label="Filter treatments by category">
+            <button type="button" class="cat-tab" role="tab" aria-selected="true" data-cat="all">All Treatments</button>
+            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="general">General Dental</button>
+            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="cosmetic">Cosmetic</button>
+            <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="skin">Skin &amp; Aesthetics</button>
+          </div>
+        </div>
+
+        <div data-reveal="" data-reveal-delay="1" id="spotlightWrapper"></div>
+        <div class="treatment-index-grid" id="treatmentGrid"></div>
+      </section>
+
+      <!-- Studio Tour Bento Gallery -->
+      <section id="studio" class="container studio-section">
+        <div data-reveal="" class="studio-top">
+          <div>
+            <h2 class="section-heading">Inside the DHA Phase 7 studio</h2>
+            <p class="section-desc">
+              Step inside our clinic rooms, Class-B sterilization bay, and digital diagnostic suite
+              before you visit. Select any photograph for a closer look.
+            </p>
+          </div>
+          <div class="studio-count">5 studio spaces · Click any photo to inspect</div>
+        </div>
+
+        <div data-reveal="" data-reveal-delay="1" class="bento-grid" id="studioGrid"></div>
+      </section>
+
+      <!-- Care Journey -->
+      <section id="journey" class="surface-white-band">
+        <div data-reveal="" class="container section-pad">
+          <div class="journey-top">
+            <div>
+              <p class="section-eyebrow">How appointments work</p>
+              <h2 class="section-heading">Your care journey in four calm steps</h2>
+            </div>
+            <p class="section-desc" style="margin-top:0">
+              Every appointment follows a predictable, consent-first path so you always know what
+              comes next.
+            </p>
+          </div>
+
+          <ol class="journey-list">
+            <li class="journey-step">
+              <span class="journey-num tabular-nums">01</span>
+              <h3>Consultation</h3>
+              <p>We listen to your concern, review your dental or skin history, and answer every question calmly.</p>
+            </li>
+            <li class="journey-step">
+              <span class="journey-num tabular-nums">02</span>
+              <h3>Digital scan</h3>
+              <p>Precise imaging identifies the exact concern and we explain the findings clearly on screen.</p>
+            </li>
+            <li class="journey-step">
+              <span class="journey-num tabular-nums">03</span>
+              <h3>Written plan &amp; care</h3>
+              <p>You review a written estimate first, followed by gentle, unhurried clinical treatment.</p>
+            </li>
+            <li class="journey-step">
+              <span class="journey-num tabular-nums">04</span>
+              <h3>Follow-up care</h3>
+              <p>Clear aftercare instructions and a scheduled check-in ensure your recovery stays on track.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Doctor & Studio Split -->
+      <section id="doctor" class="container section-pad">
+        <div data-reveal="" class="doctor-card">
+          <div class="doctor-bio">
+            <div>
+              <div class="doctor-head">
+                <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0">
+                  <rect x="1" y="1" width="62" height="62" rx="14" fill="#E6F4F2" stroke="#0D9488" stroke-opacity="0.3" />
+                  <path d="M19 48V28a13 13 0 0126 0v20" fill="none" stroke="#0D9488" stroke-width="2.2" />
+                  <path d="M25 34c2 3.5 4.5 5 7 5s5-1.5 7-5" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+                <div>
+                  <p class="section-eyebrow">Lead Practitioner</p>
+                  <h2 style="font-size:1.75rem;font-weight:800">Dr. Saba Rizwan</h2>
+                </div>
+              </div>
+              <p class="doctor-role">Dental Surgeon &amp; Aesthetic Practitioner</p>
+              <p class="doctor-text">
+                Dr. Saba believes trustworthy dentistry starts with honest diagnosis: recommend only
+                what genuinely benefits your oral or skin health, explain every finding in plain
+                language, and never rush a patient into a procedure.
+              </p>
+            </div>
+
+            <ul class="doctor-pledges">
+              <li>
+                <svg width="20" height="20" style="color:var(--teal);flex-shrink:0" aria-hidden="true"><use href="#i-shield" /></svg>
+                <span>Treatment only after clear digital diagnosis and your informed consent</span>
+              </li>
+              <li>
+                <svg width="20" height="20" style="color:var(--teal);flex-shrink:0" aria-hidden="true"><use href="#i-heart" /></svg>
+                <span>Comfort-first pacing tailored for anxious and first-time patients</span>
+              </li>
+              <li>
+                <svg width="20" height="20" style="color:var(--teal);flex-shrink:0" aria-hidden="true"><use href="#i-tag" /></svg>
+                <span>Written fee estimates shared transparently before work begins</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="doctor-studio-col">
+            <div class="doctor-photo-box">
+              <img
+                src="https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=1400&q=80"
+                alt="Sterile dental consultation and digital imaging studio room with dental chair"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.remove()"
+              />
+              <div class="doctor-photo-scrim" aria-hidden="true"></div>
+              <div class="doctor-photo-caption">
+                <p style="font-size:0.75rem;font-weight:500;color:#5EEAD4">Seher Commercial, DHA Phase 7, Karachi</p>
+                <h3 style="margin-top:0.25rem;font-size:1.125rem;font-weight:700">Unhurried, sterile private rooms</h3>
+              </div>
+            </div>
+
+            <div class="doctor-features">
+              <div class="doctor-feat">
+                <svg width="20" height="20" style="color:var(--teal)" aria-hidden="true"><use href="#i-shield" /></svg>
+                <h4>Sterile by protocol</h4>
+                <p>Single-use items and sealed autoclave pouches opened chairside.</p>
+              </div>
+              <div class="doctor-feat">
+                <svg width="20" height="20" style="color:var(--teal)" aria-hidden="true"><use href="#i-scan" /></svg>
+                <h4>Digital records</h4>
+                <p>Radiographs and treatment plans reviewed cleanly on screen.</p>
+              </div>
+              <div class="doctor-feat">
+                <svg width="20" height="20" style="color:var(--teal)" aria-hidden="true"><use href="#i-clock" /></svg>
+                <h4>Evening hours</h4>
+                <p>Open Monday to Saturday until 9:00 PM for after-work visits.</p>
+              </div>
+              <div class="doctor-feat">
+                <svg width="20" height="20" style="color:var(--teal)" aria-hidden="true"><use href="#i-heart" /></svg>
+                <h4>One-to-one time</h4>
+                <p>Dedicated doctor time without double-booked chairs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Patient Reviews -->
+      <section id="reviews" class="surface-white-band">
+        <div data-reveal="" class="container section-pad">
+          <div class="reviews-header">
+            <div>
+              <p class="section-eyebrow">Patient feedback</p>
+              <h2 class="section-heading">Trusted by patients across DHA</h2>
+            </div>
+            <div class="rating-summary tabular-nums">
+              <span>5.0</span>
+              <span style="display:inline-flex;gap:2px;color:#F59E0B" aria-hidden="true">
+                <svg width="16" height="16"><use href="#i-star" /></svg>
+                <svg width="16" height="16"><use href="#i-star" /></svg>
+                <svg width="16" height="16"><use href="#i-star" /></svg>
+                <svg width="16" height="16"><use href="#i-star" /></svg>
+                <svg width="16" height="16"><use href="#i-star" /></svg>
+              </span>
+              <span style="color:var(--slate-500);font-weight:400">· 20+ verified Google reviews</span>
+            </div>
+          </div>
+
+          <div class="reviews-grid">
+            <figure class="review-card">
+              <div>
+                <div style="display:flex;gap:2px;color:#F59E0B" aria-label="5 out of 5 stars">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                </div>
+                <blockquote class="review-quote">
+                  &ldquo;I was very anxious about my root canal, but Dr. Saba explained every step calmly and I felt no pain at all. Spotlessly clean studio.&rdquo;
+                </blockquote>
+              </div>
+              <figcaption class="review-author">
+                <span class="review-avatar" aria-hidden="true">AK</span>
+                <div>
+                  <div style="font-weight:700;font-size:0.875rem">Ayesha K.</div>
+                  <div style="color:var(--slate-500);font-size:0.75rem">Root Canal Treatment</div>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="review-card">
+              <div>
+                <div style="display:flex;gap:2px;color:#F59E0B" aria-label="5 out of 5 stars">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                </div>
+                <blockquote class="review-quote">
+                  &ldquo;Pricing was shared upfront with zero pressure for unnecessary add-ons. The whitening result looks clean and natural.&rdquo;
+                </blockquote>
+              </div>
+              <figcaption class="review-author">
+                <span class="review-avatar" aria-hidden="true">SM</span>
+                <div>
+                  <div style="font-weight:700;font-size:0.875rem">Saad M.</div>
+                  <div style="color:var(--slate-500);font-size:0.75rem">Teeth Whitening</div>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="review-card">
+              <div>
+                <div style="display:flex;gap:2px;color:#F59E0B" aria-label="5 out of 5 stars">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-star" /></svg>
+                </div>
+                <blockquote class="review-quote">
+                  &ldquo;Evening timings until 9 PM fit my office schedule easily. Punctual appointment, gentle scaling, and helpful follow-up message.&rdquo;
+                </blockquote>
+              </div>
+              <figcaption class="review-author">
+                <span class="review-avatar" aria-hidden="true">RH</span>
+                <div>
+                  <div style="font-weight:700;font-size:0.875rem">Rabia H.</div>
+                  <div style="color:var(--slate-500);font-size:0.75rem">Check-up &amp; Scaling</div>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" data-reveal="" class="container section-pad">
+        <div class="faq-wrap">
+          <p class="section-eyebrow">Before your visit</p>
+          <h2 class="section-heading">Common questions</h2>
+          <p class="section-desc">
+            Honest answers about comfort, sterilization, check-up intervals, and transparent pricing.
+          </p>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="true" aria-controls="faq-1">
+                <span>Is a root canal painful?</span>
+                <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              </button>
+              <div id="faq-1" class="faq-panel" data-open="true">
+                <div>
+                  <p class="faq-answer">With topical numbing gel and proper local anaesthesia, a root canal feels similar to getting a routine filling. Mild tenderness for a day or two afterwards is normal and easily managed.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-2">
+                <span>How often should I schedule a dental check-up?</span>
+                <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              </button>
+              <div id="faq-2" class="faq-panel" data-open="false">
+                <div>
+                  <p class="faq-answer">Most adults benefit from a clinical exam and ultrasonic scaling every six months. If you have gum sensitivity or ongoing restorative work, Dr. Saba will recommend a tailored interval.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-3">
+                <span>Is clinical teeth whitening safe for sensitive teeth?</span>
+                <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              </button>
+              <div id="faq-3" class="faq-panel" data-open="false">
+                <div>
+                  <p class="faq-answer">Yes, when performed after checking enamel and gum health. We use desensitizing protection and calibrate concentration so you get a bright, even shade without lingering sensitivity.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-4">
+                <span>Will I know the exact treatment cost beforehand?</span>
+                <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              </button>
+              <div id="faq-4" class="faq-panel" data-open="false">
+                <div>
+                  <p class="faq-answer">Always. After your consultation and scan, you receive a written breakdown of options and fees. No treatment begins without your clear agreement.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-5">
+                <span>Do I need an appointment or can I walk in?</span>
+                <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              </button>
+              <div id="faq-5" class="faq-panel" data-open="false">
+                <div>
+                  <p class="faq-answer">Booking ahead is recommended so you do not have to wait. You can message us on WhatsApp or call 0319 3558304, and for urgent tooth pain we do our best to accommodate same-day visits.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking & Clinic Details -->
+      <section id="book" class="book-section">
+        <div data-reveal="" class="container section-pad book-grid">
+          <div>
+            <h2 class="section-heading" style="margin-top:0">Book your visit</h2>
+            <p class="section-desc">
+              Enter your details below to prepare a verified WhatsApp appointment request for Dr. Saba Rizwan.
+            </p>
+
+            <form id="bookForm" class="booking-form" novalidate>
+              <div>
+                <label for="bookName" class="field-label">Full name</label>
+                <input id="bookName" type="text" class="field-input" autocomplete="name" placeholder="e.g. Ayesha Khan" required />
+              </div>
+
+              <div>
+                <label for="bookPhone" class="field-label">Phone / WhatsApp number</label>
+                <input id="bookPhone" type="tel" class="field-input tabular-nums" autocomplete="tel" placeholder="03XX XXXXXXX" required />
+              </div>
+
+              <div>
+                <label for="bookTreatment" class="field-label">Treatment</label>
+                <select id="bookTreatment" class="field-input">
+                  <option value="Check-up &amp; Scaling">Check-up &amp; Scaling</option>
+                  <option value="Root Canal &amp; Fillings">Root Canal &amp; Fillings</option>
+                  <option value="Teeth Whitening">Teeth Whitening</option>
+                  <option value="Veneers &amp; Smile Design">Veneers &amp; Smile Design</option>
+                  <option value="Skin Brightening">Skin Brightening</option>
+                  <option value="Acne &amp; Pigmentation">Acne &amp; Pigmentation</option>
+                  <option value="General Consultation / Not sure yet">General Consultation / Not sure yet</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="bookDay" class="field-label">Preferred day</label>
+                <select id="bookDay" class="field-input">
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                </select>
+              </div>
+
+              <div class="span-2">
+                <label for="bookSlot" class="field-label">Preferred time window</label>
+                <select id="bookSlot" class="field-input">
+                  <option value="Morning (11:00 AM – 2:00 PM)">Morning (11:00 AM – 2:00 PM)</option>
+                  <option value="Afternoon (2:00 PM – 5:00 PM)">Afternoon (2:00 PM – 5:00 PM)</option>
+                  <option value="Evening (5:00 PM – 9:00 PM)">Evening (5:00 PM – 9:00 PM)</option>
+                </select>
+              </div>
+
+              <div class="span-2">
+                <label for="bookNotes" class="field-label">
+                  Optional note <span style="color:var(--slate-400);font-weight:400">(e.g. mild sensitivity)</span>
+                </label>
+                <input id="bookNotes" type="text" class="field-input" placeholder="First dental visit, mild tooth sensitivity..." />
+              </div>
+
+              <p id="bookErr" class="form-err span-2" role="alert" hidden></p>
+
+              <div class="span-2" style="padding-top:0.25rem">
+                <button type="submit" class="btn btn-teal btn-hero-primary" style="min-height:46px">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-wa" /></svg>
+                  Prepare WhatsApp Booking
+                </button>
+              </div>
+            </form>
+
+            <div id="bookConfirm" class="booking-confirm" role="status" aria-live="polite" hidden>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem">
+                <div>
+                  <h3 style="font-size:1.125rem;font-weight:700">Appointment message ready to send</h3>
+                  <p style="margin-top:0.25rem;font-size:0.875rem;color:var(--slate-600)">
+                    Click below to open WhatsApp with your details pre-filled, or copy the message.
+                  </p>
+                </div>
+                <button type="button" id="bookEditBtn" class="btn btn-outline" style="padding:0.375rem 0.625rem;min-height:34px;font-size:0.75rem">Edit</button>
+              </div>
+
+              <pre id="bookPreview" class="confirm-pre"></pre>
+
+              <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem">
+                <a id="bookWaSend" href="https://wa.me/923193558304" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-spot-primary">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-wa" /></svg>
+                  Open WhatsApp &amp; Send
+                </a>
+                <button type="button" id="bookCopyBtn" class="btn btn-outline">
+                  <svg width="16" height="16" aria-hidden="true"><use href="#i-copy" /></svg>
+                  <span id="bookCopyText">Copy details</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="clinic-card">
+            <div class="clinic-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80"
+                alt="One Smile Dental Studio treatment room in DHA Phase 7, Karachi"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.parentElement.remove()"
+              />
+            </div>
+
+            <h3 style="font-size:1.25rem;font-weight:700">Clinic details &amp; directions</h3>
+            <p style="margin-top:0.375rem;font-size:0.875rem;color:var(--slate-600)">
+              Walk-in queries welcome during clinic hours; advance booking recommended.
+            </p>
+
+            <ul class="clinic-meta-list">
+              <li>
+                <svg width="20" height="20" style="color:var(--teal);flex-shrink:0" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Shop 1, Plot 4C, Main 3rd St, Seher Commercial, DHA Phase 7, Karachi</span>
+              </li>
+              <li>
+                <svg width="20" height="20" style="color:var(--teal);flex-shrink:0" aria-hidden="true"><use href="#i-clock" /></svg>
+                <div>
+                  <div class="tabular-nums" style="font-weight:500;color:var(--ink)">Mon – Sat, 11:00 AM – 9:00 PM</div>
+                  <div style="font-size:0.75rem;color:var(--slate-500)">Sunday closed</div>
+                </div>
+              </li>
+              <li>
+                <svg width="20" height="20" style="color:var(--teal);flex-shrink:0" aria-hidden="true"><use href="#i-phone" /></svg>
+                <a href="tel:+923193558304" class="tabular-nums" style="font-weight:600;color:var(--ink)">0319 3558304</a>
+              </li>
+            </ul>
+
+            <div class="clinic-card-actions">
+              <a href="https://wa.me/923193558304" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-wa" /></svg>
+                Chat on WhatsApp
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=One+Smile+Dental+Studio+Seher+Commercial+DHA+Phase+7+Karachi" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex:1">
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-pin" /></svg>
+                Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pure Black Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="footer-title">One Smile Dental Studio</div>
+          <p class="footer-copy">
+            Gentle, transparent dental and skin aesthetic care in DHA Phase 7, Karachi, led by Dr. Saba Rizwan.
+          </p>
+          <a href="https://wa.me/923193558304" target="_blank" rel="noopener noreferrer" class="footer-wa-btn">
+            <svg width="16" height="16" aria-hidden="true"><use href="#i-wa" /></svg>
+            WhatsApp Clinic
+          </a>
+        </div>
+
+        <div>
+          <h4 class="footer-col-heading">Quick links</h4>
+          <ul class="footer-links">
+            <li><a href="#treatments">Treatments</a></li>
+            <li><a href="#studio">Studio Tour</a></li>
+            <li><a href="#journey">Care journey</a></li>
+            <li><a href="#doctor">Dr. Saba Rizwan</a></li>
+            <li><a href="#reviews">Patient reviews</a></li>
+            <li><a href="#faq">Common questions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-heading">Treatments</h4>
+          <ul class="footer-links">
+            <li><a href="#treatments">Check-up &amp; Scaling</a></li>
+            <li><a href="#treatments">Root Canal &amp; Fillings</a></li>
+            <li><a href="#treatments">Teeth Whitening</a></li>
+            <li><a href="#treatments">Veneers &amp; Smile Design</a></li>
+            <li><a href="#treatments">Skin Brightening</a></li>
+            <li><a href="#treatments">Acne &amp; Pigmentation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-heading">Address &amp; hours</h4>
+          <ul class="footer-links">
+            <li>Shop 1, Plot 4C, Main 3rd St, Seher Commercial, DHA Phase 7, Karachi</li>
+            <li class="tabular-nums">Mon – Sat, 11:00 AM – 9:00 PM</li>
+            <li><a href="tel:+923193558304" class="tabular-nums" style="font-weight:600;color:#fff">0319 3558304</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>&copy; <span id="yr">2026</span> One Smile Dental Studio. All rights reserved.</span>
+        <span>Seher Commercial, DHA Phase 7, Karachi</span>
+      </div>
+    </footer>
+
+    <!-- Studio Tour Lightbox Modal -->
+    <div id="studioModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal-dialog" id="modalDialog">
+        <div class="modal-header">
+          <div id="modalCounter"></div>
+          <button type="button" id="modalClose" class="modal-icon-btn" aria-label="Close studio photo preview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="modal-media">
+          <img id="modalImg" src="" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <div class="modal-footer">
+          <div>
+            <h3 id="modalTitle" style="font-size:1.125rem;font-weight:700"></h3>
+            <p id="modalCaption" style="margin-top:0.25rem;font-size:0.875rem;color:var(--slate-600);line-height:1.55;max-width:40rem"></p>
+          </div>
+          <div class="modal-nav">
+            <button type="button" id="modalPrev" class="modal-icon-btn" style="width:40px;height:40px" aria-label="Previous studio photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+            </button>
+            <button type="button" id="modalNext" class="modal-icon-btn" style="width:40px;height:40px" aria-label="Next studio photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var WA_NUM = '923193558304';
+        var CLINIC_NAME = 'One Smile Dental Studio';
+
+        function buildWaUrl(text) {
+          return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(text);
+        }
+
+        var yrEl = document.getElementById('yr');
+        if (yrEl) yrEl.textContent = String(new Date().getFullYear());
+
+        // Zero-lag scroll reveal via single IntersectionObserver
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var revealTargets = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+
+        if (!prefersReduced && 'IntersectionObserver' in window && revealTargets.length) {
+          document.documentElement.classList.add('js-reveal');
+          var revealObserver = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.setAttribute('data-reveal', 'visible');
+                  revealObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+          );
+          revealTargets.forEach(function (el) { revealObserver.observe(el); });
+        } else {
+          revealTargets.forEach(function (el) { el.setAttribute('data-reveal', 'visible'); });
+        }
+
+        // Live Karachi clinic hours status
+        function updateKarachiStatus() {
+          var textEl = document.getElementById('statusText');
+          var iconEl = document.getElementById('statusIcon');
+          if (!textEl) return;
+
+          try {
+            var fmt = new Intl.DateTimeFormat('en-US', {
+              timeZone: 'Asia/Karachi',
+              weekday: 'short',
+              hour: 'numeric',
+              minute: 'numeric',
+              hour12: false,
+            });
+            var parts = fmt.formatToParts(new Date());
+            var weekday = '', hour = 0, minute = 0;
+            parts.forEach(function (p) {
+              if (p.type === 'weekday') weekday = p.value;
+              if (p.type === 'hour') hour = Number(p.value);
+              if (p.type === 'minute') minute = Number(p.value);
+            });
+            var mins = (hour === 24 ? 0 : hour) * 60 + minute;
+            var openDay = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(weekday) !== -1;
+            var isOpen = openDay && mins >= 660 && mins < 1260;
+
+            textEl.textContent = isOpen ? 'Open now · Closes 9:00 PM' : 'Closed · Opens Mon–Sat 11:00 AM';
+            if (iconEl) iconEl.style.color = isOpen ? '#5EEAD4' : '#CBD5E1';
+          } catch (_e) {
+            textEl.textContent = 'Mon – Sat, 11:00 AM – 9:00 PM';
+          }
+        }
+        updateKarachiStatus();
+        window.setInterval(updateKarachiStatus, 60000);
+
+        // Navbar scrollspy
+        var navLinks = Array.prototype.slice.call(document.querySelectorAll('#spyNav .nav-link'));
+        if ('IntersectionObserver' in window && navLinks.length) {
+          var spyObserver = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  var hash = '#' + entry.target.id;
+                  navLinks.forEach(function (link) {
+                    link.classList.toggle('active', link.getAttribute('href') === hash);
+                  });
+                }
+              });
+            },
+            { rootMargin: '-35% 0px -55% 0px' }
+          );
+          navLinks.forEach(function (link) {
+            var target = document.querySelector(link.getAttribute('href'));
+            if (target) spyObserver.observe(target);
+          });
+        }
+
+        // Mobile drawer
+        var menuBtn = document.getElementById('menuBtn');
+        var drawer = document.getElementById('mobileDrawer');
+        var menuIconPath = document.getElementById('menuIconPath');
+
+        function setMenu(open) {
+          if (!drawer || !menuBtn) return;
+          drawer.setAttribute('data-open', open ? 'true' : 'false');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+          if (menuIconPath) {
+            menuIconPath.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16');
+          }
+        }
+
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            setMenu(drawer.getAttribute('data-open') !== 'true');
+          });
+          Array.prototype.forEach.call(drawer.querySelectorAll('a'), function (a) {
+            a.addEventListener('click', function () { setMenu(false); });
+          });
+          window.addEventListener('resize', function () {
+            if (window.innerWidth >= 768) setMenu(false);
+          }, { passive: true });
+        }
+
+        // Instant clinic triage bar
+        var symChips = Array.prototype.slice.call(document.querySelectorAll('#symChips .sym-chip'));
+        var urgChips = Array.prototype.slice.call(document.querySelectorAll('#urgChips .urg-chip'));
+        var triageWaLink = document.getElementById('triageWaLink');
+        var triageCopyBtn = document.getElementById('triageCopyBtn');
+        var triageHint = document.getElementById('triageHint');
+
+        function getTriageState() {
+          var selected = symChips
+            .filter(function (btn) { return btn.getAttribute('aria-pressed') === 'true'; })
+            .map(function (btn) { return btn.textContent.trim(); });
+          var activeUrg = urgChips.find(function (btn) { return btn.getAttribute('aria-pressed') === 'true'; });
+          var timing = activeUrg ? activeUrg.textContent.trim() : 'Today';
+          var msg = [
+            'Assalam o Alaikum, ' + CLINIC_NAME + '.',
+            'I would like to schedule a visit.',
+            '',
+            'Concern: ' + (selected.length ? selected.join(', ') : 'General consultation'),
+            'Preferred timing: ' + timing,
+            '',
+            'Please share your available slots.',
+          ].join('\n');
+          return { selected: selected, timing: timing, msg: msg };
+        }
+
+        function refreshTriageUi(showError) {
+          var st = getTriageState();
+          if (triageWaLink) triageWaLink.href = buildWaUrl(st.msg);
+          if (!triageHint) return;
+          if (showError) {
+            triageHint.textContent = 'Select at least one concern first.';
+            triageHint.classList.add('error');
+          } else if (st.selected.length) {
+            triageHint.textContent = 'Prepared: ' + st.selected.length + ' selected (' + st.timing + ')';
+            triageHint.classList.remove('error');
+          } else {
+            triageHint.textContent = 'Tap any concern to prepare message.';
+            triageHint.classList.remove('error');
+          }
+        }
+
+        symChips.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var pressed = btn.getAttribute('aria-pressed') === 'true';
+            btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+            refreshTriageUi(false);
+          });
+        });
+
+        urgChips.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            urgChips.forEach(function (other) {
+              other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+            });
+            refreshTriageUi(false);
+          });
+        });
+
+        if (triageWaLink) {
+          triageWaLink.addEventListener('click', function (e) {
+            var st = getTriageState();
+            if (!st.selected.length) {
+              e.preventDefault();
+              refreshTriageUi(true);
+            }
+          });
+        }
+
+        if (triageCopyBtn) {
+          triageCopyBtn.addEventListener('click', function () {
+            var st = getTriageState();
+            if (!st.selected.length) {
+              refreshTriageUi(true);
+              return;
+            }
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(st.msg).then(function () {
+                var useEl = triageCopyBtn.querySelector('use');
+                if (useEl) useEl.setAttribute('href', '#i-check');
+                window.setTimeout(function () {
+                  if (useEl) useEl.setAttribute('href', '#i-copy');
+                }, 1800);
+              });
+            }
+          });
+        }
+
+        // Treatments spotlight & grid with verified image URLs
+        var TREATMENTS = [
+          {
+            id: 'checkup-scaling',
+            cat: 'general',
+            catLabel: 'General Dental',
+            title: 'Check-up & Scaling',
+            duration: '30–45 min',
+            desc: 'Thorough oral examination, digital X-ray assessment when needed, and ultrasonic scaling and polishing for healthy gums.',
+            highlights: ['Ultrasonic plaque removal', 'Gum health screening', 'Written care plan'],
+            img: 'https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Dental consultation suite with clean diagnostic screen and chair',
+          },
+          {
+            id: 'root-canal-fillings',
+            cat: 'general',
+            catLabel: 'General Dental',
+            title: 'Root Canal & Fillings',
+            duration: '45–60 min',
+            desc: 'Comfortable, local-anaesthesia-assisted treatment designed to relieve pain and preserve natural teeth with tooth-coloured composite.',
+            highlights: ['Comfort-first anaesthesia', 'Natural shade matching', 'Digital apex accuracy'],
+            img: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Modern dental treatment chair and sterile operatory equipment',
+          },
+          {
+            id: 'teeth-whitening',
+            cat: 'cosmetic',
+            catLabel: 'Cosmetic',
+            title: 'Teeth Whitening',
+            duration: '45–60 min',
+            desc: 'Clinically supervised whitening calibrated to your enamel sensitivity for an even, natural-looking lift in brightness.',
+            highlights: ['Enamel-safe desensitizing', 'Pre-whitening check', 'Shade comparison'],
+            img: 'https://images.unsplash.com/photo-1643660527071-52e37cf7c7ea?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Bright, modern dental treatment chair prepared for clinical whitening',
+          },
+          {
+            id: 'veneers-smile-design',
+            cat: 'cosmetic',
+            catLabel: 'Cosmetic',
+            title: 'Veneers & Smile Design',
+            duration: 'Consult + 2 visits',
+            desc: 'Conservative proportion and shade planning to refine worn edges, gaps, and chipped teeth without an artificial look.',
+            highlights: ['Facial proportion mapping', 'Minimal-prep options', 'Mock-up preview'],
+            img: 'https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Clean cosmetic dentistry consultation and digital smile design room',
+          },
+          {
+            id: 'skin-brightening',
+            cat: 'skin',
+            catLabel: 'Skin & Aesthetics',
+            title: 'Skin Brightening',
+            duration: '40–50 min',
+            desc: 'Medical-grade facials and gentle clinical peels tailored to address dullness, uneven texture, and tired skin safely.',
+            highlights: ['Dermatologist-grade actives', 'Zero harsh downtime', 'Post-care sunscreen plan'],
+            img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Clinical skincare brightening serum bottles on minimalist counter',
+          },
+          {
+            id: 'acne-pigmentation',
+            cat: 'skin',
+            catLabel: 'Skin & Aesthetics',
+            title: 'Acne & Pigmentation',
+            duration: '30–45 min',
+            desc: 'Assessment-led protocols for active breakouts, post-acne marks, and melasma with clear timelines and realistic guidance.',
+            highlights: ['Root-cause assessment', 'Targeted peel protocols', 'Follow-up tracking'],
+            img: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Minimalist clinical skincare treatment bottles and formulation',
+          },
+        ];
+
+        var activeCat = 'all';
+        var selectedTreatmentId = TREATMENTS[0].id;
+        var spotlightWrap = document.getElementById('spotlightWrapper');
+        var treatmentGrid = document.getElementById('treatmentGrid');
+        var catTabs = Array.prototype.slice.call(document.querySelectorAll('#catTabs .cat-tab'));
+
+        function escapeHtml(s) {
+          return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function renderTreatments() {
+          var list = activeCat === 'all'
+            ? TREATMENTS
+            : TREATMENTS.filter(function (item) { return item.cat === activeCat; });
+
+          var spotlight = list.find(function (item) { return item.id === selectedTreatmentId; }) || list[0];
+          if (spotlight) selectedTreatmentId = spotlight.id;
+
+          if (spotlightWrap && spotlight) {
+            var waHref = buildWaUrl(
+              'Assalam o Alaikum, ' + CLINIC_NAME + '.\nI would like to ask about: ' + spotlight.title + '.\nPlease share available timings.'
+            );
+            var highlightsHtml = spotlight.highlights
+              .map(function (h) {
+                return '<li><svg width="16" height="16" style="color:var(--teal);flex-shrink:0" aria-hidden="true"><use href="#i-check"/></svg><span>' + escapeHtml(h) + '</span></li>';
+              })
+              .join('');
+
+            spotlightWrap.innerHTML =
+              '<div class="spotlight-card animate-spotlight">' +
+              '<div class="spotlight-media"><img src="' + spotlight.img + '" alt="' + escapeHtml(spotlight.alt) + '" referrerpolicy="no-referrer" /></div>' +
+              '<div class="spotlight-body">' +
+              '<div>' +
+              '<div class="spotlight-meta"><span class="spotlight-cat">' + escapeHtml(spotlight.catLabel) + '</span><span aria-hidden="true">·</span><span class="tabular-nums">' + escapeHtml(spotlight.duration) + '</span></div>' +
+              '<h3 class="spotlight-title">' + escapeHtml(spotlight.title) + '</h3>' +
+              '<p class="spotlight-desc">' + escapeHtml(spotlight.desc) + '</p>' +
+              '<div class="spotlight-includes"><div class="includes-label">Included in your appointment</div><ul class="includes-list">' + highlightsHtml + '</ul></div>' +
+              '</div>' +
+              '<div class="spotlight-actions">' +
+              '<button type="button" class="btn btn-teal btn-spot-primary" data-book-treatment="' + escapeHtml(spotlight.title) + '"><span>Book ' + escapeHtml(spotlight.title) + '</span><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
+              '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg width="16" height="16" style="color:var(--teal)" aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>' +
+              '</div>' +
+              '</div>' +
+              '</div>';
+
+            var bookBtn = spotlightWrap.querySelector('[data-book-treatment]');
+            if (bookBtn) {
+              bookBtn.addEventListener('click', function () { selectBookingTreatment(spotlight.title); });
+            }
+          }
+
+          if (treatmentGrid) {
+            treatmentGrid.innerHTML = list
+              .map(function (item, idx) {
+                var isSel = spotlight && item.id === spotlight.id;
+                var num = String(idx + 1).padStart(2, '0');
+                return (
+                  '<button type="button" class="svc-card-btn" data-tid="' + item.id + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+                  '<div class="svc-thumb"><img src="' + item.img + '" alt="' + escapeHtml(item.alt) + '" loading="lazy" referrerpolicy="no-referrer" /></div>' +
+                  '<div class="svc-info">' +
+                  '<div class="svc-top"><span class="svc-cat">' + escapeHtml(item.catLabel) + '</span><span class="svc-num tabular-nums">' + num + '</span></div>' +
+                  '<h4 class="svc-title">' + escapeHtml(item.title) + '</h4>' +
+                  '<p class="svc-desc">' + escapeHtml(item.desc) + '</p>' +
+                  '</div>' +
+                  '</button>'
+                );
+              })
+              .join('');
+          }
+        }
+
+        if (treatmentGrid) {
+          treatmentGrid.addEventListener('click', function (e) {
+            var card = e.target.closest('.svc-card-btn');
+            if (!card) return;
+            selectedTreatmentId = card.getAttribute('data-tid');
+            renderTreatments();
+          });
+        }
+
+        catTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            activeCat = tab.getAttribute('data-cat') || 'all';
+            catTabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+            renderTreatments();
+          });
+        });
+
+        renderTreatments();
+
+        // Studio Tour Bento & Lightbox Modal with verified image URLs
+        var STUDIO_PHOTOS = [
+          {
+            area: 'Main Operatory',
+            title: 'Calm treatment suite',
+            caption: 'Quiet, sterile treatment suite in Seher Commercial designed so appointments feel composed from the moment you arrive.',
+            img: 'https://images.unsplash.com/photo-1643660527071-52e37cf7c7ea?auto=format&fit=crop&w=1400&q=80',
+            alt: 'Modern dental clinic treatment room with chair and equipment',
+            cls: 'featured',
+          },
+          {
+            area: 'Clinical Suite',
+            title: 'Modern dental operatory',
+            caption: 'Every dental instrument goes through ultrasonic cleaning and Class-B autoclave sterilization before being opened chairside.',
+            img: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Bright modern dental room and equipment',
+            cls: 'side-top',
+          },
+          {
+            area: 'Digital Diagnostics',
+            title: 'Consultation & digital scan',
+            caption: 'High-definition digital imaging lets Dr. Saba show you the exact tooth structure on screen so every option is clear.',
+            img: 'https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Clean modern dental consultation office and diagnostic monitor',
+            cls: 'side-top',
+          },
+          {
+            area: 'Skin Aesthetics',
+            title: 'Medical-grade facial care',
+            caption: 'Targeted brightening serums and controlled clinical peel formulations selected for sensitive and South Asian skin types.',
+            img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Clinical skincare serum bottles in minimalist studio',
+            cls: 'bottom-wide',
+          },
+          {
+            area: 'Skin & Tone Protocols',
+            title: 'Dermatologist-grade formulations',
+            caption: 'Assessment-led care for dullness, acne marks, and pigmentation with zero harsh downtime.',
+            img: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=80',
+            alt: 'Minimalist skincare treatment bottles',
+            cls: 'bottom-wide',
+          },
+        ];
+
+        var studioGrid = document.getElementById('studioGrid');
+        var modal = document.getElementById('studioModal');
+        var modalDialog = document.getElementById('modalDialog');
+        var modalCounter = document.getElementById('modalCounter');
+        var modalImg = document.getElementById('modalImg');
+        var modalTitle = document.getElementById('modalTitle');
+        var modalCaption = document.getElementById('modalCaption');
+        var modalClose = document.getElementById('modalClose');
+        var modalPrev = document.getElementById('modalPrev');
+        var modalNext = document.getElementById('modalNext');
+        var activePhotoIdx = null;
+        var prevBodyOverflow = '';
+
+        function openPhoto(idx) {
+          activePhotoIdx = idx;
+          var p = STUDIO_PHOTOS[idx];
+          if (!p || !modal) return;
+          modalCounter.innerHTML = escapeHtml(p.area) + ' <span aria-hidden="true">·</span> <span class="tabular-nums">' + (idx + 1) + ' / ' + STUDIO_PHOTOS.length + '</span>';
+          modalImg.src = p.img;
+          modalImg.alt = p.alt;
+          modalTitle.textContent = p.title;
+          modalCaption.textContent = p.caption;
+          prevBodyOverflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+          modal.hidden = false;
+        }
+
+        function closePhoto() {
+          if (!modal || modal.hidden) return;
+          modal.hidden = true;
+          activePhotoIdx = null;
+          document.body.style.overflow = prevBodyOverflow;
+        }
+
+        if (studioGrid) {
+          studioGrid.innerHTML = STUDIO_PHOTOS.map(function (p, i) {
+            return (
+              '<button type="button" class="bento-tile ' + p.cls + '" data-idx="' + i + '" aria-label="Inspect ' + escapeHtml(p.title) + ': ' + escapeHtml(p.area) + '">' +
+              '<img src="' + p.img + '" alt="' + escapeHtml(p.alt) + '" loading="lazy" referrerpolicy="no-referrer" />' +
+              '<div class="bento-scrim" aria-hidden="true"></div>' +
+              '<span class="bento-expand" aria-hidden="true"><svg width="16" height="16"><use href="#i-expand"/></svg></span>' +
+              '<div class="bento-text"><div class="bento-area">' + escapeHtml(p.area) + '</div><h3 class="bento-title">' + escapeHtml(p.title) + '</h3><p class="bento-caption">' + escapeHtml(p.caption) + '</p></div>' +
+              '</button>'
+            );
+          }).join('');
+
+          studioGrid.addEventListener('click', function (e) {
+            var tile = e.target.closest('.bento-tile');
+            if (!tile) return;
+            openPhoto(Number(tile.getAttribute('data-idx')));
+          });
+        }
+
+        if (modal) modal.addEventListener('click', closePhoto);
+        if (modalDialog) modalDialog.addEventListener('click', function (e) { e.stopPropagation(); });
+        if (modalClose) modalClose.addEventListener('click', closePhoto);
+        if (modalPrev) {
+          modalPrev.addEventListener('click', function () {
+            if (activePhotoIdx === null) return;
+            openPhoto((activePhotoIdx - 1 + STUDIO_PHOTOS.length) % STUDIO_PHOTOS.length);
+          });
+        }
+        if (modalNext) {
+          modalNext.addEventListener('click', function () {
+            if (activePhotoIdx === null) return;
+            openPhoto((activePhotoIdx + 1) % STUDIO_PHOTOS.length);
+          });
+        }
+
+        window.addEventListener('keydown', function (e) {
+          if (activePhotoIdx === null) return;
+          if (e.key === 'Escape') closePhoto();
+          else if (e.key === 'ArrowRight') openPhoto((activePhotoIdx + 1) % STUDIO_PHOTOS.length);
+          else if (e.key === 'ArrowLeft') openPhoto((activePhotoIdx - 1 + STUDIO_PHOTOS.length) % STUDIO_PHOTOS.length);
+        });
+
+        // FAQ accordion
+        var faqBtns = Array.prototype.slice.call(document.querySelectorAll('#faqList .faq-btn'));
+        faqBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('aria-controls');
+            var panel = targetId ? document.getElementById(targetId) : null;
+            var currentlyOpen = btn.getAttribute('aria-expanded') === 'true';
+            faqBtns.forEach(function (other) {
+              var oId = other.getAttribute('aria-controls');
+              var oPanel = oId ? document.getElementById(oId) : null;
+              other.setAttribute('aria-expanded', 'false');
+              if (oPanel) oPanel.setAttribute('data-open', 'false');
+            });
+            if (!currentlyOpen && panel) {
+              btn.setAttribute('aria-expanded', 'true');
+              panel.setAttribute('data-open', 'true');
+            }
+          });
+        });
+
+        // Booking form
+        var bookForm = document.getElementById('bookForm');
+        var bookConfirm = document.getElementById('bookConfirm');
+        var bookName = document.getElementById('bookName');
+        var bookPhone = document.getElementById('bookPhone');
+        var bookTreatment = document.getElementById('bookTreatment');
+        var bookDay = document.getElementById('bookDay');
+        var bookSlot = document.getElementById('bookSlot');
+        var bookNotes = document.getElementById('bookNotes');
+        var bookErr = document.getElementById('bookErr');
+        var bookPreview = document.getElementById('bookPreview');
+        var bookWaSend = document.getElementById('bookWaSend');
+        var bookEditBtn = document.getElementById('bookEditBtn');
+        var bookCopyBtn = document.getElementById('bookCopyBtn');
+        var bookCopyText = document.getElementById('bookCopyText');
+
+        function selectBookingTreatment(title) {
+          if (bookTreatment) bookTreatment.value = title;
+          if (bookForm && bookConfirm) {
+            bookConfirm.hidden = true;
+            bookForm.hidden = false;
+          }
+          var bookSec = document.getElementById('book');
+          if (bookSec) bookSec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        if (bookForm) {
+          bookForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var nameVal = bookName.value.trim();
+            var phoneVal = bookPhone.value.trim();
+            var digits = phoneVal.replace(/\D/g, '');
+
+            if (nameVal.length < 2) {
+              bookErr.textContent = 'Please enter your full name (at least 2 characters).';
+              bookErr.hidden = false;
+              bookName.focus();
+              return;
+            }
+            if (digits.length < 10 || digits.length > 13) {
+              bookErr.textContent = 'Please enter a valid mobile number (e.g. 03XX XXXXXXX).';
+              bookErr.hidden = false;
+              bookPhone.focus();
+              return;
+            }
+
+            bookErr.hidden = true;
+
+            var lines = [
+              'Assalam o Alaikum, ' + CLINIC_NAME + '.',
+              'New appointment request:',
+              '',
+              'Name: ' + nameVal,
+              'Phone: ' + phoneVal,
+              'Treatment: ' + bookTreatment.value,
+              'Preferred day: ' + bookDay.value,
+              'Preferred slot: ' + bookSlot.value,
+            ];
+            if (bookNotes.value.trim()) lines.push('Note: ' + bookNotes.value.trim());
+            lines.push('', 'Please confirm an available slot.');
+
+            var fullMsg = lines.join('\n');
+            bookPreview.textContent = fullMsg;
+            bookWaSend.href = buildWaUrl(fullMsg);
+            bookForm.hidden = true;
+            bookConfirm.hidden = false;
+          });
+        }
+
+        if (bookEditBtn) {
+          bookEditBtn.addEventListener('click', function () {
+            bookConfirm.hidden = true;
+            bookForm.hidden = false;
+          });
+        }
+
+        if (bookCopyBtn) {
+          bookCopyBtn.addEventListener('click', function () {
+            if (!bookPreview || !navigator.clipboard) return;
+            navigator.clipboard.writeText(bookPreview.textContent).then(function () {
+              if (bookCopyText) bookCopyText.textContent = 'Copied';
+              window.setTimeout(function () {
+                if (bookCopyText) bookCopyText.textContent = 'Copy details';
+              }, 1800);
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
